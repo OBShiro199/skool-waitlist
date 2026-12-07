@@ -39,6 +39,8 @@ export function Footer() {
         <div className="flex gap-4">
           <a className={a} href="/privacy">Privacy</a>
           <a className={a} href="/terms">Terms</a>
+          {/* test Stripe payment link: remove when testing is done */}
+          <a className={a} href="https://buy.stripe.com/8x23cv9ZtaKigXVbMfg7e0c" target="_blank" rel="noopener noreferrer">Test checkout</a>
         </div>
       </div>
     </footer>
