@@ -44,6 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-domain="buildsoftwaresolo.com"
           strategy="afterInteractive"
         />
+        {/* Totems tracking */}
+        <Script src="https://go.usetotems.com/t.js" data-key="mk_260c64ec4878f6334aebbe3d" strategy="afterInteractive" />
       </body>
     </html>
   )
