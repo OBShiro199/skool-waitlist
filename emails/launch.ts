@@ -7,7 +7,7 @@ import { offer, usd } from '../content/offer'
 //
 // Personalisation uses Resend broadcast variables: {{{FIRST_NAME|there}}} and
 // {{{RESEND_UNSUBSCRIBE_URL}}}. Square-bracket placeholders are highlighted yellow and must be
-// filled before scheduling: 31 December, [X] spots left, [27] lessons live, [POSTAL ADDRESS].
+// filled before scheduling: [X] spots left and [27] lessons live.
 
 /** Where every "join" button goes. Change it here if the join link is different. */
 export const JOIN_URL = offer.skoolUrl
@@ -39,7 +39,7 @@ function bodyHtml(text: string) {
     const lines = block.split('\n')
     const link = block.match(/^(.+): (https?:\/\/\S+)$/)
     if (link) {
-      out.push(`<p style="margin:0 0 18px;"><a href="${link[2]}" style="color:${c.blue};font-weight:500;">${inline(link[1])} &rarr;</a></p>`)
+      out.push(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;"><tr><td style="background:${c.ink};border-radius:8px;"><a href="${link[2]}" style="display:inline-block;padding:14px 22px;font-family:${font};font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;">${inline(link[1])} &rarr;</a></td></tr></table>`)
     } else if (lines.some((l) => l.startsWith('- '))) {
       const intro = lines.filter((l) => !l.startsWith('- '))
       const items = lines.filter((l) => l.startsWith('- ')).map((l) => `<li style="margin:0 0 6px;">${inline(l.slice(2))}</li>`)
@@ -53,7 +53,7 @@ function bodyHtml(text: string) {
 }
 
 function shell(e: Email) {
-  const [body, footer] = e.text.split(FOOTER_SPLIT)
+  const [body] = e.text.split(FOOTER_SPLIT)
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -67,8 +67,7 @@ function shell(e: Email) {
 <img src="${HERO}" width="560" alt="Start a profitable app and get 10 paying customers, with Olly" style="display:block;width:100%;max-width:560px;height:auto;margin:0 0 24px;border-radius:8px;border:0;">
 ${bodyHtml(body.trim())}
 <p style="margin:28px 0 0;padding-top:14px;border-top:1px solid ${c.divider};font-size:12px;line-height:18px;color:${c.faint};">
-You&rsquo;re getting this because you joined the waitlist at buildsoftwaresolo.com. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${c.faint};">Unsubscribe</a>.<br>
-${inline(footer.trim().split('\n').pop() ?? '')}
+You&rsquo;re getting this because you joined the waitlist at buildsoftwaresolo.com. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${c.faint};">Unsubscribe</a>.
 </p>
 </div>
 </body>
@@ -81,8 +80,7 @@ ${inline(footer.trim().split('\n').pop() ?? '')}
 const FOOTER_SPLIT = '\n\n--\n'
 const footerText = `--
 You're getting this because you joined the waitlist at buildsoftwaresolo.com.
-Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
-Build Software Solo, [POSTAL ADDRESS]`
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}`
 
 const day1: Email = {
   key: 'day-1', name: 'Launch Day 1: doors open', day: 'Day 1', sendAt: '10:00 UK',
@@ -103,7 +101,7 @@ You get:
 
 No coding needed, and there's a 30-day money-back guarantee.
 
-Claim your founding spot: ${JOIN_URL}
+Join now and claim your founding spot: ${JOIN_URL}
 
 Olly
 
@@ -128,7 +126,7 @@ That's the part YouTube skips, so it's what I'm filming. I'm building a new SaaS
 
 $49 a month until 31 December. [X] of 100 spots left.
 
-Join as a founding member: ${JOIN_URL}
+Join now as a founding member: ${JOIN_URL}
 
 Olly
 
@@ -152,7 +150,7 @@ Here's what's inside:
 
 $49 a month until 31 December, then $99. [X] spots left.
 
-See it for yourself: ${JOIN_URL}
+Join now and see it for yourself: ${JOIN_URL}
 
 Olly
 
@@ -181,7 +179,7 @@ Not for you? Email me within 30 days for a full refund.
 
 $49 a month until 23:59 UK tomorrow. [X] spots left.
 
-Join before the price goes up: ${JOIN_URL}
+Join now, before the price goes up: ${JOIN_URL}
 
 Olly
 
@@ -201,7 +199,7 @@ The founding price closes at 23:59 UK tonight.
 
 Same membership, $600 a year cheaper, with a 30-day money-back guarantee. [X] spots left.
 
-Lock in $49 a month: ${JOIN_URL}
+Join now and lock in $49 a month: ${JOIN_URL}
 
 Olly
 
@@ -216,7 +214,7 @@ const day5pm: Email = {
 
 5 hours left. At 23:59 UK it goes to $99 a month, and I won't reopen it.
 
-Join for $49 a month: ${JOIN_URL}
+Join now for $49 a month: ${JOIN_URL}
 
 Olly
 
