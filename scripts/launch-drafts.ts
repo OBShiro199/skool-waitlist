@@ -10,12 +10,13 @@ import { offer } from '../content/offer'
 const resend = new Resend(process.env.RESEND_API_KEY)
 const from = process.env.EMAIL_FROM ?? 'Olly <olly@waitlist.buildsoftwaresolo.com>'
 
+async function main() {
 const segmentId = process.argv[2]
 if (!segmentId) {
   const { data, error } = await resend.segments.list()
   if (error) throw new Error(error.message)
   console.log(JSON.stringify(data, null, 2))
-  process.exit(0)
+  return
 }
 for (const e of LAUNCH_EMAILS) {
   const { data, error } = await resend.broadcasts.create({
@@ -31,3 +32,6 @@ for (const e of LAUNCH_EMAILS) {
   if (error) throw new Error(`${e.key}: ${error.message}`)
   console.log(`draft created: ${e.name} → ${data?.id}`)
 }
+}
+
+main().catch((e) => { console.error(e); process.exit(1) })
