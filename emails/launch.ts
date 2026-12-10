@@ -1,7 +1,7 @@
 import { offer, usd } from '../content/offer'
 
-// The 5-day waitlist launch sequence (6 emails), 27 to 31 December 2026: founding price closes
-// 23:59 UK on 31 December. Minimal, personal-email HTML in the house type (emails/confirmation.ts
+// The waitlist launch sequence (6 emails): Days 1 to 4 from 11 December, the two last-day emails on
+// 31 December. Founding price closes 23:59 UK on 31 December. Minimal, personal-email HTML in the house type (emails/confirmation.ts
 // colours and font), built from the plain-text version so the two always match. scripts/launch-drafts.ts renders previews and
 // creates them as Resend broadcast drafts; nothing here sends anything.
 //
@@ -85,7 +85,7 @@ You're getting this because you joined the waitlist at buildsoftwaresolo.com.
 Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}`
 
 const day1: Email = {
-  key: 'day-1', name: 'Launch Day 1: doors open', day: 'Day 1', sendAt: '10:00 UK',
+  key: 'day-1', name: 'Launch Day 1: doors open', day: 'Day 1', sendAt: '11 Dec, 10:00 UK',
   subject: 'Doors are open (founding price inside)',
   headline: 'Doors are open.',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
@@ -115,7 +115,7 @@ ${footerText}`,
 }
 
 const day2: Email = {
-  key: 'day-2', name: 'Launch Day 2: the story', day: 'Day 2', sendAt: '10:00 UK',
+  key: 'day-2', name: 'Launch Day 2: the story', day: 'Day 2', sendAt: '12 Dec, 10:00 UK',
   subject: "5 SaaS exits later, here's the bit nobody films",
   headline: 'Doors are open.',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
@@ -140,7 +140,7 @@ ${footerText}`,
 }
 
 const day3: Email = {
-  key: 'day-3', name: "Launch Day 3: what's inside", day: 'Day 3', sendAt: '10:00 UK',
+  key: 'day-3', name: "Launch Day 3: what's inside", day: 'Day 3', sendAt: '13 Dec, 10:00 UK',
   subject: "What's actually inside",
   headline: 'Doors are open.',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
@@ -168,10 +168,10 @@ ${footerText}`,
 }
 
 const day4: Email = {
-  key: 'day-4', name: 'Launch Day 4: objections', day: 'Day 4', sendAt: '10:00 UK',
+  key: 'day-4', name: 'Launch Day 4: objections', day: 'Day 4', sendAt: '14 Dec, 10:00 UK',
   subject: '"I can\'t code" and 3 other reasons people wait',
-  headline: 'Doors close tomorrow.',
-  subline: 'Founding price $49 a month ends 23:59 UK tomorrow',
+  headline: 'Doors are open until 31 December.',
+  subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
   preview: 'Straight answers, then a 30-day guarantee.',
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -187,7 +187,7 @@ The four reasons people wait, answered:
 
 Not for you? Email me within 30 days for a full refund.
 
-$49 a month until 23:59 UK tomorrow. [X] spots left.
+$49 a month until 23:59 UK on 31 December. [X] spots left.
 
 Join before the price goes up: ${JOIN_URL}
 
@@ -197,9 +197,9 @@ ${footerText}`,
 }
 
 const day5am: Email = {
-  key: 'day-5-morning', name: 'Launch Day 5 morning: closes tonight', day: 'Day 5', sendAt: '10:00 UK',
+  key: 'day-5-morning', name: 'Launch Day 5 morning: closes tonight', day: 'Day 5', sendAt: '31 Dec, 10:00 UK',
   subject: 'Founding price ends tonight',
-  headline: 'Doors close tonight.',
+  headline: 'Doors close tonight, 31 December.',
   subline: '$49 a month becomes $99 at 23:59 UK',
   preview: '$49 becomes $99 at 23:59 UK.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -219,10 +219,10 @@ ${footerText}`,
 }
 
 const day5pm: Email = {
-  key: 'day-5-evening', name: 'Launch Day 5 evening: last call', day: 'Day 5', sendAt: '19:00 UK',
+  key: 'day-5-evening', name: 'Launch Day 5 evening: last call', day: 'Day 5', sendAt: '31 Dec, 19:00 UK',
   subject: '5 hours left',
   headline: 'Doors close in 5 hours.',
-  subline: '$49 a month becomes $99 at 23:59 UK',
+  subline: '31 December: $49 a month becomes $99 at 23:59 UK',
   preview: "Then it's $99 a month.",
   text: `{{{FIRST_NAME|Hi}}},
 
