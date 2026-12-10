@@ -25,7 +25,7 @@ const font = "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, A
 // boxes, no images, one plain link. Bullets ("- ") become a list; "Label: URL" becomes the link;
 // [PLACEHOLDERS] are highlighted yellow so none slips through unfilled.
 
-type Email = { key: string; name: string; day: string; sendAt: string; subject: string; preview: string; text: string }
+type Email = { key: string; name: string; day: string; sendAt: string; subject: string; preview: string; headline: string; subline: string; text: string }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const inline = (s: string) =>
@@ -65,6 +65,8 @@ function shell(e: Email) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(e.preview)}</div>
 <div style="max-width:560px;padding:24px 20px;font-family:${font};font-size:16px;line-height:26px;color:${c.body};">
 <img src="${HERO}" width="560" alt="Start a profitable app and get 10 paying customers, with Olly" style="display:block;width:100%;max-width:560px;height:auto;margin:0 0 24px;border-radius:8px;border:0;">
+<p style="margin:0;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.03em;color:${c.ink};">${esc(e.headline)}</p>
+<p style="margin:6px 0 24px;font-size:15px;line-height:22px;color:${c.muted};">${esc(e.subline)}</p>
 ${bodyHtml(body.trim())}
 <p style="margin:28px 0 0;padding-top:14px;border-top:1px solid ${c.divider};font-size:12px;line-height:18px;color:${c.faint};">
 You&rsquo;re getting this because you joined the waitlist at buildsoftwaresolo.com. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${c.faint};">Unsubscribe</a>.
@@ -85,10 +87,12 @@ Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}`
 const day1: Email = {
   key: 'day-1', name: 'Launch Day 1: doors open', day: 'Day 1', sendAt: '10:00 UK',
   subject: 'Doors are open (founding price inside)',
+  headline: 'Doors are open.',
+  subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
   preview: '$49 a month, locked for as long as you stay. First 100 only.',
   text: `Hey {{{FIRST_NAME|there}}},
 
-Doors are open, and you get in first.
+You joined the waitlist, so you get in first.
 
 Founding members pay $49 a month (or $397 a year) instead of $99, locked for as long as you stay. First 100 only, until 23:59 UK on 31 December.
 
@@ -101,7 +105,7 @@ You get:
 
 No coding needed, and there's a 30-day money-back guarantee.
 
-Join now and claim your founding spot: ${JOIN_URL}
+Claim your founding spot: ${JOIN_URL}
 
 Olly
 
@@ -113,6 +117,8 @@ ${footerText}`,
 const day2: Email = {
   key: 'day-2', name: 'Launch Day 2: the story', day: 'Day 2', sendAt: '10:00 UK',
   subject: "5 SaaS exits later, here's the bit nobody films",
+  headline: 'Doors are open.',
+  subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
   preview: "It's never the code.",
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -126,7 +132,7 @@ That's the part YouTube skips, so it's what I'm filming. I'm building a new SaaS
 
 $49 a month until 31 December. [X] of 100 spots left.
 
-Join now as a founding member: ${JOIN_URL}
+Join as a founding member: ${JOIN_URL}
 
 Olly
 
@@ -136,6 +142,8 @@ ${footerText}`,
 const day3: Email = {
   key: 'day-3', name: "Launch Day 3: what's inside", day: 'Day 3', sendAt: '10:00 UK',
   subject: "What's actually inside",
+  headline: 'Doors are open.',
+  subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
   preview: 'Type "plumbers in the UK with a mobile" and get the CSV.',
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -150,7 +158,7 @@ Here's what's inside:
 
 $49 a month until 31 December, then $99. [X] spots left.
 
-Join now and see it for yourself: ${JOIN_URL}
+See it for yourself: ${JOIN_URL}
 
 Olly
 
@@ -162,6 +170,8 @@ ${footerText}`,
 const day4: Email = {
   key: 'day-4', name: 'Launch Day 4: objections', day: 'Day 4', sendAt: '10:00 UK',
   subject: '"I can\'t code" and 3 other reasons people wait',
+  headline: 'Doors close tomorrow.',
+  subline: 'Founding price $49 a month ends 23:59 UK tomorrow',
   preview: 'Straight answers, then a 30-day guarantee.',
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -179,7 +189,7 @@ Not for you? Email me within 30 days for a full refund.
 
 $49 a month until 23:59 UK tomorrow. [X] spots left.
 
-Join now, before the price goes up: ${JOIN_URL}
+Join before the price goes up: ${JOIN_URL}
 
 Olly
 
@@ -189,6 +199,8 @@ ${footerText}`,
 const day5am: Email = {
   key: 'day-5-morning', name: 'Launch Day 5 morning: closes tonight', day: 'Day 5', sendAt: '10:00 UK',
   subject: 'Founding price ends tonight',
+  headline: 'Doors close tonight.',
+  subline: '$49 a month becomes $99 at 23:59 UK',
   preview: '$49 becomes $99 at 23:59 UK.',
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -199,7 +211,7 @@ The founding price closes at 23:59 UK tonight.
 
 Same membership, $600 a year cheaper, with a 30-day money-back guarantee. [X] spots left.
 
-Join now and lock in $49 a month: ${JOIN_URL}
+Lock in $49 a month: ${JOIN_URL}
 
 Olly
 
@@ -209,12 +221,14 @@ ${footerText}`,
 const day5pm: Email = {
   key: 'day-5-evening', name: 'Launch Day 5 evening: last call', day: 'Day 5', sendAt: '19:00 UK',
   subject: '5 hours left',
+  headline: 'Doors close in 5 hours.',
+  subline: '$49 a month becomes $99 at 23:59 UK',
   preview: "Then it's $99 a month.",
   text: `{{{FIRST_NAME|Hi}}},
 
 5 hours left. At 23:59 UK it goes to $99 a month, and I won't reopen it.
 
-Join now for $49 a month: ${JOIN_URL}
+Join for $49 a month: ${JOIN_URL}
 
 Olly
 
@@ -223,4 +237,4 @@ P.S. This is the last launch email. You'll still get my videos.
 ${footerText}`,
 }
 
-export const LAUNCH_EMAILS = [day1, day2, day3, day4, day5am, day5pm].map((e) => ({ ...e, html: shell(e) }))
+export const LAUNCH_EMAILS = [day1, day2, day3, day4, day5am, day5pm].map((e) => ({ ...e, html: shell(e), text: `${e.headline.toUpperCase()}\n${e.subline}\n\n${e.text}` }))
