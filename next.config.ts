@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/skool',
+        source: '/:path(skool|skool-community)',
         destination: 'https://www.skool.com/build-profitable-software/about',
         permanent: false,
       },
