@@ -5,6 +5,16 @@ import type { NextConfig } from 'next'
 // and the Vault's own router takes it from there. To update it, run `npm run build:site`
 // in skool-packages and commit public/vault here.
 const nextConfig: NextConfig = {
+  // Short link for the Skool community's About page, for videos, bios and posts.
+  async redirects() {
+    return [
+      {
+        source: '/skool',
+        destination: 'https://www.skool.com/build-profitable-software/about',
+        permanent: false,
+      },
+    ]
+  },
   async rewrites() {
     return {
       beforeFiles: [],
