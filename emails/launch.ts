@@ -86,30 +86,31 @@ Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}`
 
 const day1: Email = {
   key: 'day-1', name: 'Launch Day 1: doors open', day: 'Day 1', sendAt: '11 Dec, 10:00 UK',
-  subject: 'Doors are open (founding price inside)',
-  headline: 'Doors are open.',
+  subject: "We're live. Doors are open 🚀",
+  headline: 'Doors are open. 🚀',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
-  preview: '$49 a month, locked for as long as you stay. First 100 only.',
+  preview: 'Founding price is live: $49 a month, locked for life. First 100 only.',
   text: `Hey {{{FIRST_NAME|there}}},
 
-You joined the waitlist, so you get in first.
+It's live. You're on the waitlist, so you're first through the door.
 
-Founding members pay $49 a month (or $397 a year) instead of $99, locked for as long as you stay. First 100 only, until 23:59 UK on 31 December.
+Founding members pay $49 a month (or $397 a year) instead of $99, locked in for as long as you stay. Only the first 100 get it, and only until 23:59 UK on 31 December.
 
-You get:
+Here's what you get the second you join:
 - A live call with me every weekday at 5pm UK
-- The course, plus 20+ hours of private lessons
-- Nearly 10M B2B leads, searchable from Claude
+- The full course, plus 20+ hours of private lessons
+- Nearly 10M B2B leads, searchable straight from Claude
 - 20+ apps to clone, with PRDs and code
 - Unlimited DMs with me
 
-No coding needed, and there's a 30-day money-back guarantee.
+No coding needed, and there's a 30-day money-back guarantee. You've got nothing to lose.
 
-Claim your founding spot: ${JOIN_URL}
+Grab your founding spot: ${JOIN_URL}
 
+Let's build,
 Olly
 
-P.S. Reply and tell me what you're building. I read every one.
+P.S. Reply and tell me what you're building. I read every single one.
 
 ${footerText}`,
 }
@@ -117,22 +118,22 @@ ${footerText}`,
 const day2: Email = {
   key: 'day-2', name: 'Launch Day 2: the story', day: 'Day 2', sendAt: '12 Dec, 10:00 UK',
   subject: "5 SaaS exits later, here's the bit nobody films",
-  headline: 'Doors are open.',
+  headline: 'Doors are open. 🔥',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
-  preview: "It's never the code.",
+  preview: "Spoiler: it's never the code.",
   text: `Hey {{{FIRST_NAME|there}}},
 
-I've built and sold 5 SaaS companies. None of them won on code. They won on outreach, pricing and onboarding.
+I've built and sold 5 SaaS companies. Not one of them won on code. Every single one won on outreach, pricing and onboarding.
 
 - Comb: 200+ customers paying upfront, then sold
 - Response AI: switched to a free trial and conversion doubled
-- Seer: 0 signups in 30 days, then 65 trials in a week after one onboarding change
+- Seer: 0 signups in 30 days, then 65 trials in ONE week after a single onboarding change
 
-That's the part YouTube skips, so it's what I'm filming. I'm building a new SaaS to $10K a month in front of members, and you build yours alongside it.
+That's the part YouTube skips. So that's exactly what I'm filming. I'm building a brand-new SaaS to $10K a month, live, in front of members, and you build yours right alongside it.
 
-$49 a month until 31 December. [X] of 100 spots left.
+$49 a month until 31 December. Only [X] of 100 founding spots left.
 
-Join as a founding member: ${JOIN_URL}
+Get in as a founding member: ${JOIN_URL}
 
 Olly
 
@@ -141,55 +142,55 @@ ${footerText}`,
 
 const day3: Email = {
   key: 'day-3', name: "Launch Day 3: what's inside", day: 'Day 3', sendAt: '13 Dec, 10:00 UK',
-  subject: "What's actually inside",
-  headline: 'Doors are open.',
+  subject: "Here's everything you get (it's a lot)",
+  headline: 'Doors are open. 👀',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
-  preview: 'Type "plumbers in the UK with a mobile" and get the CSV.',
+  preview: 'Type "plumbers in the UK with a mobile" into Claude. Get the CSV.',
   text: `Hey {{{FIRST_NAME|there}}},
 
-Here's what's inside:
+People keep asking what's actually inside. Here it is:
 
-- Nearly 10M B2B leads. Ask Claude for "plumbers in the UK with a mobile" and get the CSV
+- Nearly 10M B2B leads. Ask Claude for "plumbers in the UK with a mobile" and get the CSV in seconds
 - [27] lessons live, from idea to your first 10 paying customers
 - 20+ apps to clone, with PRDs and code
-- 75+ design systems
+- 75+ design systems, so your app looks premium from day one
 - A live call with me every weekday at 5pm UK
 - A monthly "First Customer" challenge, with prizes
 
-$49 a month until 31 December, then $99. [X] spots left.
+All for $49 a month until 31 December. After that it's $99. Only [X] spots left.
 
 See it for yourself: ${JOIN_URL}
 
 Olly
 
-P.S. Not sure what to build? Reply and I'll point you at one.
+P.S. No idea what to build? Reply and I'll point you at one.
 
 ${footerText}`,
 }
 
 const day4: Email = {
   key: 'day-4', name: 'Launch Day 4: objections', day: 'Day 4', sendAt: '14 Dec, 10:00 UK',
-  subject: '"I can\'t code" and 3 other reasons people wait',
-  headline: 'Doors are open until 31 December.',
+  subject: '"I can\'t code" and 3 other excuses (busted)',
+  headline: 'Doors are open until 31 December. ⏳',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
-  preview: 'Straight answers, then a 30-day guarantee.',
+  preview: 'Straight answers. Then a 30-day guarantee. Zero risk.',
   text: `Hey {{{FIRST_NAME|there}}},
 
-The four reasons people wait, answered:
+The four things that stop people, and why they shouldn't stop you:
 
-"I can't code." You don't need to. Every step gives you the prompt to paste into Claude Code.
+"I can't code." You don't need to. Every step gives you the exact prompt to paste into Claude Code.
 
 "I don't have time." Calls are recorded. Members do outreach before work and build in the evenings.
 
-"I don't have an idea." Week 1 finds one, or clone one of 20 apps.
+"I don't have an idea." Week 1 finds you one. Or clone one of 20 proven apps.
 
-"I never finish courses." It's a live call every weekday. Hard to drift when I'm asking for your numbers.
+"I never finish courses." This isn't a course you watch alone. It's a live call every weekday, and I'll be asking for your numbers.
 
-Not for you? Email me within 30 days for a full refund.
+Still not sure? Join, and if it's not for you, email me within 30 days for a full refund. Zero risk.
 
-$49 a month until 23:59 UK on 31 December. [X] spots left.
+$49 a month until 23:59 UK on 31 December. Only [X] spots left.
 
-Join before the price goes up: ${JOIN_URL}
+Lock in your spot before the price doubles: ${JOIN_URL}
 
 Olly
 
@@ -198,20 +199,20 @@ ${footerText}`,
 
 const day5am: Email = {
   key: 'day-5-morning', name: 'Launch Day 5 morning: closes tonight', day: 'Day 5', sendAt: '31 Dec, 10:00 UK',
-  subject: 'Founding price ends tonight',
-  headline: 'Doors close tonight, 31 December.',
-  subline: '$49 a month becomes $99 at 23:59 UK',
-  preview: '$49 becomes $99 at 23:59 UK.',
+  subject: '⏰ Founding price ends TONIGHT',
+  headline: 'Doors close tonight. ⏰',
+  subline: '31 December: $49 a month becomes $99 at 23:59 UK',
+  preview: '$49 becomes $99 at midnight. This is it.',
   text: `Hey {{{FIRST_NAME|there}}},
 
-The founding price closes at 23:59 UK tonight.
+This is it. The founding price closes at 23:59 UK tonight.
 
-- Today: $49 a month or $397 a year, locked in
+- Today: $49 a month or $397 a year, locked in for good
 - Tomorrow: $99 a month or $776 a year
 
-Same membership, $600 a year cheaper, with a 30-day money-back guarantee. [X] spots left.
+Same membership. $600 a year cheaper. 30-day money-back guarantee. Only [X] spots left.
 
-Lock in $49 a month: ${JOIN_URL}
+Lock in $49 a month now: ${JOIN_URL}
 
 Olly
 
@@ -220,16 +221,19 @@ ${footerText}`,
 
 const day5pm: Email = {
   key: 'day-5-evening', name: 'Launch Day 5 evening: last call', day: 'Day 5', sendAt: '31 Dec, 19:00 UK',
-  subject: '5 hours left',
-  headline: 'Doors close in 5 hours.',
+  subject: '🚨 5 hours left',
+  headline: 'Last call. 5 hours left. 🚨',
   subline: '31 December: $49 a month becomes $99 at 23:59 UK',
-  preview: "Then it's $99 a month.",
+  preview: "Then it's $99 a month. For good.",
   text: `{{{FIRST_NAME|Hi}}},
 
-5 hours left. At 23:59 UK it goes to $99 a month, and I won't reopen it.
+5 hours left. At 23:59 UK the price goes to $99 a month, and the founding price is gone for good.
+
+If you've been on the fence, this is your moment.
 
 Join for $49 a month: ${JOIN_URL}
 
+See you inside,
 Olly
 
 P.S. This is the last launch email. You'll still get my videos.
