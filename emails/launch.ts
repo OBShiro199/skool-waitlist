@@ -7,7 +7,7 @@ import { offer, usd } from '../content/offer'
 //
 // Personalisation uses Resend broadcast variables: {{{FIRST_NAME|there}}} and
 // {{{RESEND_UNSUBSCRIBE_URL}}}. Square-bracket placeholders are highlighted yellow and must be
-// filled before scheduling: [X] spots left and [27] lessons live.
+// filled before scheduling: [27] lessons live.
 
 /** Where every "join" button goes. Change it here if the join link is different. */
 export const JOIN_URL = offer.skoolUrl
@@ -89,15 +89,16 @@ const day1: Email = {
   subject: "We're live. Doors are open 🚀",
   headline: 'Doors are open. 🚀',
   subline: 'Founding price $49 a month, until 23:59 UK on 31 December',
-  preview: 'Founding price is live: $49 a month, locked for life. First 100 only.',
+  preview: 'Founding price is live: $49 a month, locked in. First 100 members only.',
   text: `Hey {{{FIRST_NAME|there}}},
 
 It's live. You're on the waitlist, so you're first through the door.
 
-Founding members pay $49 a month (or $397 a year) instead of $99, locked in for as long as you stay. Only the first 100 get it, and only until 23:59 UK on 31 December.
+Founding members pay $49 a month instead of $99, locked in for as long as you stay. It's for the first 100 members only, and only until 23:59 UK on 31 December.
 
 Here's what you get the second you join:
-- A live call with me every weekday at 5pm UK
+- Live calls with me every Monday, Wednesday and Friday at 3pm UK
+- A live workshop every Tuesday: churn, getting customers, finding ideas
 - The full course, plus 20+ hours of private lessons
 - Nearly 10M B2B leads, searchable straight from Claude
 - 20+ apps to clone, with PRDs and code
@@ -131,7 +132,7 @@ I've built and sold 5 SaaS companies. Not one of them won on code. Every single 
 
 That's the part YouTube skips. So that's exactly what I'm filming. I'm building a brand-new SaaS to $10K a month, live, in front of members, and you build yours right alongside it.
 
-$49 a month until 31 December. Only [X] of 100 founding spots left.
+$49 a month until 31 December, for the first 100 members only.
 
 Get in as a founding member: ${JOIN_URL}
 
@@ -154,10 +155,11 @@ People keep asking what's actually inside. Here it is:
 - [27] lessons live, from idea to your first 10 paying customers
 - 20+ apps to clone, with PRDs and code
 - 75+ design systems, so your app looks premium from day one
-- A live call with me every weekday at 5pm UK
+- Live calls with me every Monday, Wednesday and Friday at 3pm UK
+- A live workshop every Tuesday: churn, getting customers, finding ideas
 - A monthly "First Customer" challenge, with prizes
 
-All for $49 a month until 31 December. After that it's $99. Only [X] spots left.
+All for $49 a month until 31 December, for the first 100 members only. After that it's $99.
 
 See it for yourself: ${JOIN_URL}
 
@@ -184,11 +186,11 @@ The four things that stop people, and why they shouldn't stop you:
 
 "I don't have an idea." Week 1 finds you one. Or clone one of 20 proven apps.
 
-"I never finish courses." This isn't a course you watch alone. It's a live call every weekday, and I'll be asking for your numbers.
+"I never finish courses." This isn't a course you watch alone. It's live calls three times a week plus a Tuesday workshop, and I'll be asking for your numbers.
 
 Still not sure? Join, and if it's not for you, email me within 30 days for a full refund. Zero risk.
 
-$49 a month until 23:59 UK on 31 December. Only [X] spots left.
+$49 a month until 23:59 UK on 31 December, for the first 100 members only.
 
 Lock in your spot before the price doubles: ${JOIN_URL}
 
@@ -207,10 +209,10 @@ const day5am: Email = {
 
 This is it. The founding price closes at 23:59 UK tonight.
 
-- Today: $49 a month or $397 a year, locked in for good
-- Tomorrow: $99 a month or $776 a year
+- Today: $49 a month, locked in for good
+- Tomorrow: $99 a month
 
-Same membership. $600 a year cheaper. 30-day money-back guarantee. Only [X] spots left.
+Same membership at half the price. 30-day money-back guarantee. First 100 members only.
 
 Lock in $49 a month now: ${JOIN_URL}
 
