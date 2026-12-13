@@ -2,7 +2,7 @@
 // sent: broadcasts created without `send: true` stay drafts until sent or scheduled in Resend.
 //
 //   RESEND_API_KEY=... npx tsx scripts/launch-drafts.ts            → lists segments
-//   RESEND_API_KEY=... npx tsx scripts/launch-drafts.ts <segmentId> → creates the 6 drafts
+//   RESEND_API_KEY=... npx tsx scripts/launch-drafts.ts <segmentId> → creates the 15 drafts
 //   RESEND_API_KEY=... npx tsx scripts/launch-drafts.ts update      → updates the existing drafts
 import { Resend } from 'resend'
 import { LAUNCH_EMAILS } from '../emails/launch'
