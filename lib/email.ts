@@ -23,7 +23,7 @@ export async function sendConfirmation(email: string) {
   })
   if (error) throw new Error(error.message)
   // Every signup goes into the Resend segment the launch broadcasts are sent to. A failure here
-  // must not fail the signup; scripts and /api/admin/sync-resend can backfill later.
+  // must not fail the signup; it can be backfilled from waitlist_signups later.
   await addToWaitlistSegment(email).catch(() => {})
 }
 
