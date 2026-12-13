@@ -22,9 +22,9 @@ export async function sendConfirmation(email: string) {
     html: confirmationHtml(),
   })
   if (error) throw new Error(error.message)
-  if (process.env.RESEND_AUDIENCE_ID) {
-    await resend.contacts.create({ email, audienceId: process.env.RESEND_AUDIENCE_ID, unsubscribed: false })
-  }
+  // Every signup goes into the Resend segment the launch broadcasts are sent to. A failure here
+  // must not fail the signup; scripts and /api/admin/sync-resend can backfill later.
+  await addToWaitlistSegment(email).catch(() => {})
 }
 
 const notifyTo = process.env.NOTIFY_EMAIL ?? 'oburt5669@gmail.com'
@@ -52,4 +52,16 @@ export async function notifyOwner(s: { email: string; location: string; ref?: st
     text,
   })
   if (error) throw new Error(error.message)
+}
+
+/** The Resend segment the waitlist broadcasts go to ("General"). */
+export const WAITLIST_SEGMENT_ID = process.env.RESEND_SEGMENT_ID ?? 'a5d5f507-4fc5-431b-b8cd-506dd46fa149'
+
+/** Adds an email to the waitlist segment. Returns 'added', 'exists' or the error message. */
+export async function addToWaitlistSegment(email: string): Promise<string> {
+  if (!resend) return 'no RESEND_API_KEY'
+  const { error } = await resend.contacts.create({ email, unsubscribed: false, segments: [{ id: WAITLIST_SEGMENT_ID }] })
+  if (!error) return 'added'
+  if (/exist/i.test(error.message)) return 'exists'
+  return error.message
 }

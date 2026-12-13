@@ -94,7 +94,7 @@ const e1 = mk(1, 'doors-open', 'doors open', 'Mon 14 Dec, 17:00 UK', {
   subject: "WE'RE LIVE. Doors are OPEN ☄️",
   headline: 'Doors are open. ☄️', subline: OPEN,
   preview: 'Founding price is live: $49 a month, locked in. First 100 members only.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 It's live. You're on the waitlist, so you're first through the door. Founding members pay $49 a month instead of $99, locked in for as long as you stay. First 100 members only, until 23:59 UK on 31 December.
 
@@ -102,9 +102,9 @@ Grab your founding spot: ${JOIN_URL}
 
 Here's what you get the second you join:
 - Live calls with me every Monday, Wednesday and Friday at 3pm UK
-- A live workshop every Tuesday: churn, getting customers, finding ideas
+- A live workshop every Tuesday
 - 40+ lessons, from idea to your first 10 paying customers
-- Nearly 10M B2B leads, searchable straight from Claude
+- 10M+ verified B2B leads, searchable straight from Claude
 - 20+ apps to clone, with PRDs and code
 - Unlimited DMs with me
 
@@ -122,7 +122,7 @@ const e2 = mk(2, 'the-story', 'the story', 'Tue 15 Dec, 17:00 UK', {
   subject: "5 SaaS EXITS later, here's the bit NOBODY films",
   headline: 'Doors are open. 🔥', subline: OPEN,
   preview: "Spoiler: it's never the code.",
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 I've built and sold 5 SaaS companies. Not one of them won on code. Every single one won on outreach, pricing and onboarding.
 
@@ -145,7 +145,7 @@ const e3 = mk(3, 'whats-inside', "what's inside", 'Wed 16 Dec, 17:00 UK', {
   subject: "Here's EVERYTHING you get (it's a LOT)",
   headline: 'Doors are open. 👀', subline: OPEN,
   preview: 'Type "plumbers in the UK with a mobile" into Claude. Get the CSV.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 People keep asking what's actually inside. Here it is, all for $49 a month until 31 December.
 
@@ -153,8 +153,8 @@ See it for yourself: ${JOIN_URL}
 
 - 40+ lessons, from idea to your first 10 paying customers
 - Live calls with me every Monday, Wednesday and Friday at 3pm UK
-- A live workshop every Tuesday: churn, getting customers, finding ideas
-- Nearly 10M B2B leads. Ask Claude for "plumbers in the UK with a mobile" and get the CSV in seconds
+- A live workshop every Tuesday
+- 10M+ verified B2B leads. Ask Claude for "plumbers in the UK with a mobile" and get the CSV in seconds
 - 20+ apps to clone, with PRDs and code
 - 75+ design systems, so your app looks premium from day one
 - A monthly "First Customer" challenge, with prizes
@@ -172,7 +172,7 @@ const e4 = mk(4, 'leads-in-claude', 'leads in Claude', 'Thu 17 Dec, 17:00 UK', {
   subject: '200 plumbers in 10 SECONDS',
   headline: 'Doors are open. ⚡', subline: OPEN,
   preview: 'The part of getting customers everyone hates, gone.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 The hardest part of getting your first customers isn't the pitch. It's finding the people to pitch. So I fixed it.
 
@@ -182,7 +182,7 @@ Members connect our lead database to Claude and just ask:
 
 "Find me 200 plumbers in the UK with a mobile number."
 
-Ten seconds later: a list, then a CSV with names, companies, emails and mobiles. Nearly 10M B2B leads across the UK, Europe and the US.
+Ten seconds later: a list, then a CSV with names, companies, emails and mobiles. 10M+ verified B2B leads across the UK, Europe and the US.
 
 No scraping tools. No $300-a-month data subscriptions. It's included.
 
@@ -197,7 +197,7 @@ const e5 = mk(5, 'objections', 'objections', 'Fri 18 Dec, 17:00 UK', {
   subject: '"I can\'t code" and 3 other excuses (BUSTED)',
   headline: 'Doors are open until 31 December. ⏳', subline: OPEN,
   preview: 'Straight answers. Then a 30-day guarantee. Zero risk.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 The four things that stop people, and why they shouldn't stop you. Join, and if it's not for you, email me within 30 days for a full refund. Zero risk.
 
@@ -222,7 +222,7 @@ const e6 = mk(6, 'response-ai', 'Response AI story', 'Sun 20 Dec, 17:00 UK', {
   subject: 'How Response AI hit 400+ PAYING customers',
   headline: 'Doors are open. 📈', subline: OPEN,
   preview: 'Six figures, 400+ customers, then an exit.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 Response AI went to six figures and 400+ paying customers, and then I sold it. Not because the code was clever. Because I got three boring things right.
 
@@ -245,7 +245,7 @@ const e7 = mk(7, 'what-to-build', 'what to build', 'Tue 22 Dec, 17:00 UK', {
   subject: "Don't know what to build? STEAL one of these",
   headline: 'Doors are open. 💡', subline: OPEN,
   preview: '20+ apps with the PRD and code, ready to clone.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 "I don't have an idea" is the number one reason people never start. So inside, you don't need one.
 
@@ -266,7 +266,7 @@ const e8 = mk(8, 'christmas', 'Christmas', 'Wed 23 Dec, 17:00 UK', {
   subject: 'The BEST present you could give yourself this year',
   headline: 'Doors are open. 🎄', subline: OPEN,
   preview: 'Start 2027 with an app, not another resolution.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 Most people will spend the next week saying "next year I'll finally build something". You could start 2027 with it already underway.
 
@@ -286,7 +286,7 @@ const e9 = mk(9, '2027-plan', '2027 plan', 'Sat 26 Dec, 17:00 UK', {
   subject: 'Your 2027 PLAN (in 4 lines)',
   headline: 'Doors are open. 🗓️', subline: OPEN,
   preview: 'January: build. February: first customer.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 Here's a simple plan for 2027:
 
@@ -308,7 +308,7 @@ const e10 = mk(10, 'faq', 'FAQ', 'Sun 27 Dec, 17:00 UK', {
   subject: 'Your questions, ANSWERED',
   headline: 'Doors are open. ❓', subline: OPEN,
   preview: 'Price, calls, refunds, coding. All of it.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 The questions I keep getting, answered quickly.
 
@@ -333,7 +333,7 @@ const e11 = mk(11, '4-days-left', '4 days left', 'Mon 28 Dec, 17:00 UK', {
   subject: '4 DAYS LEFT at $49',
   headline: '4 days left. ⏳', subline: OPEN,
   preview: 'Then it doubles to $99.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 Quick one. The founding price closes in 4 days, at 23:59 UK on 31 December. After that it's $99 a month.
 
@@ -349,10 +349,10 @@ ${footerText}`,
 const e12 = mk(12, 'inside-a-workshop', 'inside a workshop', 'Tue 29 Dec, 17:00 UK', {
   subject: "What REALLY happens on a Tuesday workshop",
   headline: 'Doors are open. 🎙️', subline: OPEN,
-  preview: 'Churn, customers, ideas. Live, with your numbers.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  preview: 'One topic. Live, with your numbers.',
+  text: `Hey there,
 
-Every Tuesday we run a live workshop on one thing that actually moves revenue: churn, getting customers, or finding ideas.
+Every Tuesday we run a live workshop on one thing that actually moves revenue.
 
 Join before the price goes up: ${JOIN_URL}
 
@@ -371,7 +371,7 @@ const e13 = mk(13, 'closes-tomorrow', 'closes tomorrow', 'Wed 30 Dec, 17:00 UK',
   subject: 'Doors CLOSE TOMORROW',
   headline: 'Doors close tomorrow. ⏰', subline: OPEN,
   preview: '$49 a month ends at 23:59 UK on 31 December.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 Tomorrow at 23:59 UK the founding price is gone. $49 a month becomes $99, and it won't come back.
 
@@ -389,7 +389,7 @@ const e14 = mk(14, 'closes-tonight', 'closes tonight', 'Thu 31 Dec, 17:00 UK', {
   headline: 'Doors close tonight. ⏰',
   subline: '31 December: $49 a month becomes $99 at 23:59 UK',
   preview: '$49 becomes $99 at midnight. This is it.',
-  text: `Hey {{{FIRST_NAME|there}}},
+  text: `Hey there,
 
 This is it. The founding price closes at 23:59 UK tonight.
 
@@ -410,7 +410,7 @@ const e15 = mk(15, 'last-call', 'last call', 'Thu 31 Dec, 22:00 UK', {
   headline: 'Last call. 2 hours left. 🚨',
   subline: '31 December: $49 a month becomes $99 at 23:59 UK',
   preview: "Then it's $99 a month. For good.",
-  text: `{{{FIRST_NAME|Hi}}},
+  text: `Hi,
 
 2 hours left. At 23:59 UK the price goes to $99 a month, and the founding price is gone for good.
 
