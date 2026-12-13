@@ -91,8 +91,8 @@ const mk = (n: number, slug: string, title: string, sendAt: string, e: Omit<Emai
   ({ key: `${String(n).padStart(2, '0')}-${slug}`, name: `Launch ${n}/15: ${title}`, day: `Email ${n}`, sendAt, ...e })
 
 const e1 = mk(1, 'doors-open', 'doors open', 'Mon 14 Dec, 17:00 UK', {
-  subject: "We're live. Doors are open 🚀",
-  headline: 'Doors are open. 🚀', subline: OPEN,
+  subject: "WE'RE LIVE. Doors are OPEN ☄️",
+  headline: 'Doors are open. ☄️', subline: OPEN,
   preview: 'Founding price is live: $49 a month, locked in. First 100 members only.',
   text: `Hey {{{FIRST_NAME|there}}},
 
@@ -119,7 +119,7 @@ ${footerText}`,
 })
 
 const e2 = mk(2, 'the-story', 'the story', 'Tue 15 Dec, 17:00 UK', {
-  subject: "5 SaaS exits later, here's the bit nobody films",
+  subject: "5 SaaS EXITS later, here's the bit NOBODY films",
   headline: 'Doors are open. 🔥', subline: OPEN,
   preview: "Spoiler: it's never the code.",
   text: `Hey {{{FIRST_NAME|there}}},
@@ -142,7 +142,7 @@ ${footerText}`,
 })
 
 const e3 = mk(3, 'whats-inside', "what's inside", 'Wed 16 Dec, 17:00 UK', {
-  subject: "Here's everything you get (it's a lot)",
+  subject: "Here's EVERYTHING you get (it's a LOT)",
   headline: 'Doors are open. 👀', subline: OPEN,
   preview: 'Type "plumbers in the UK with a mobile" into Claude. Get the CSV.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -169,7 +169,7 @@ ${footerText}`,
 })
 
 const e4 = mk(4, 'leads-in-claude', 'leads in Claude', 'Thu 17 Dec, 17:00 UK', {
-  subject: '200 plumbers in 10 seconds',
+  subject: '200 plumbers in 10 SECONDS',
   headline: 'Doors are open. ⚡', subline: OPEN,
   preview: 'The part of getting customers everyone hates, gone.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -194,7 +194,7 @@ ${footerText}`,
 })
 
 const e5 = mk(5, 'objections', 'objections', 'Fri 18 Dec, 17:00 UK', {
-  subject: '"I can\'t code" and 3 other excuses (busted)',
+  subject: '"I can\'t code" and 3 other excuses (BUSTED)',
   headline: 'Doors are open until 31 December. ⏳', subline: OPEN,
   preview: 'Straight answers. Then a 30-day guarantee. Zero risk.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -219,7 +219,7 @@ ${footerText}`,
 })
 
 const e6 = mk(6, 'response-ai', 'Response AI story', 'Sun 20 Dec, 17:00 UK', {
-  subject: 'How Response AI hit 400+ paying customers',
+  subject: 'How Response AI hit 400+ PAYING customers',
   headline: 'Doors are open. 📈', subline: OPEN,
   preview: 'Six figures, 400+ customers, then an exit.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -242,7 +242,7 @@ ${footerText}`,
 })
 
 const e7 = mk(7, 'what-to-build', 'what to build', 'Tue 22 Dec, 17:00 UK', {
-  subject: "Don't know what to build? Steal one of these",
+  subject: "Don't know what to build? STEAL one of these",
   headline: 'Doors are open. 💡', subline: OPEN,
   preview: '20+ apps with the PRD and code, ready to clone.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -263,7 +263,7 @@ ${footerText}`,
 })
 
 const e8 = mk(8, 'christmas', 'Christmas', 'Wed 23 Dec, 17:00 UK', {
-  subject: 'The best present you could give yourself this year',
+  subject: 'The BEST present you could give yourself this year',
   headline: 'Doors are open. 🎄', subline: OPEN,
   preview: 'Start 2027 with an app, not another resolution.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -283,7 +283,7 @@ ${footerText}`,
 })
 
 const e9 = mk(9, '2027-plan', '2027 plan', 'Sat 26 Dec, 17:00 UK', {
-  subject: 'Your 2027 plan (in 4 lines)',
+  subject: 'Your 2027 PLAN (in 4 lines)',
   headline: 'Doors are open. 🗓️', subline: OPEN,
   preview: 'January: build. February: first customer.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -305,7 +305,7 @@ ${footerText}`,
 })
 
 const e10 = mk(10, 'faq', 'FAQ', 'Sun 27 Dec, 17:00 UK', {
-  subject: 'Your questions, answered',
+  subject: 'Your questions, ANSWERED',
   headline: 'Doors are open. ❓', subline: OPEN,
   preview: 'Price, calls, refunds, coding. All of it.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -330,7 +330,7 @@ ${footerText}`,
 })
 
 const e11 = mk(11, '4-days-left', '4 days left', 'Mon 28 Dec, 17:00 UK', {
-  subject: '4 days left at $49',
+  subject: '4 DAYS LEFT at $49',
   headline: '4 days left. ⏳', subline: OPEN,
   preview: 'Then it doubles to $99.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -347,7 +347,7 @@ ${footerText}`,
 })
 
 const e12 = mk(12, 'inside-a-workshop', 'inside a workshop', 'Tue 29 Dec, 17:00 UK', {
-  subject: "What happens on a Tuesday workshop",
+  subject: "What REALLY happens on a Tuesday workshop",
   headline: 'Doors are open. 🎙️', subline: OPEN,
   preview: 'Churn, customers, ideas. Live, with your numbers.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -368,7 +368,7 @@ ${footerText}`,
 })
 
 const e13 = mk(13, 'closes-tomorrow', 'closes tomorrow', 'Wed 30 Dec, 17:00 UK', {
-  subject: 'Doors close tomorrow',
+  subject: 'Doors CLOSE TOMORROW',
   headline: 'Doors close tomorrow. ⏰', subline: OPEN,
   preview: '$49 a month ends at 23:59 UK on 31 December.',
   text: `Hey {{{FIRST_NAME|there}}},
@@ -385,7 +385,7 @@ ${footerText}`,
 })
 
 const e14 = mk(14, 'closes-tonight', 'closes tonight', 'Thu 31 Dec, 17:00 UK', {
-  subject: '⏰ Founding price ends TONIGHT',
+  subject: '⏰ Founding price ENDS TONIGHT',
   headline: 'Doors close tonight. ⏰',
   subline: '31 December: $49 a month becomes $99 at 23:59 UK',
   preview: '$49 becomes $99 at midnight. This is it.',
@@ -406,7 +406,7 @@ ${footerText}`,
 })
 
 const e15 = mk(15, 'last-call', 'last call', 'Thu 31 Dec, 22:00 UK', {
-  subject: '🚨 2 hours left',
+  subject: '🚨 2 HOURS LEFT',
   headline: 'Last call. 2 hours left. 🚨',
   subline: '31 December: $49 a month becomes $99 at 23:59 UK',
   preview: "Then it's $99 a month. For good.",
