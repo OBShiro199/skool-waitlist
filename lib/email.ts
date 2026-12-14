@@ -65,3 +65,14 @@ export async function addToWaitlistSegment(email: string): Promise<string> {
   if (/exist/i.test(error.message)) return 'exists'
   return error.message
 }
+
+/** Tells Olly what a new member said in the /welcome flow. */
+export async function notifyWelcome(a: { name: string; experience: string; idea: string }) {
+  const text = [`Name: ${a.name}`, `Experience: ${a.experience}`, `What they want to build: ${a.idea || '(left blank)'}`].join('\n')
+  if (!resend) {
+    console.log(`\n[email:dev] to ${notifyTo}\nSubject: New member onboarding: ${a.name}\n\n${text}\n`)
+    return
+  }
+  const { error } = await resend.emails.send({ from, to: notifyTo, subject: `New member onboarding: ${a.name}`, text })
+  if (error) throw new Error(error.message)
+}
