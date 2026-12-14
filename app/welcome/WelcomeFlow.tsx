@@ -3,12 +3,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Check, CalendarDays, Clock } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
-import { saveWelcome } from './actions'
+import { saveWelcome, welcomeBooked } from './actions'
 import { confetti } from './confetti'
 
-/** The booking embed for the welcome call. Paste the calendar's embed URL here when it's ready. */
-const CALENDAR_EMBED_URL = ''
+/** The Cal.com event for the welcome call (Wednesdays and Fridays, 12 to 4pm UK). */
+const CAL_EVENT = 'https://cal.com/oliver-burt-dcbtvi/skool-welcome-call'
 const CALL = { title: 'Private Community - $10K MRR SaaS', minutes: 15 }
+
+/** The booking page, embedded, with their name and Skool handle filled in. */
+const calendarUrl = (name: string, handle: string) =>
+  `${CAL_EVENT}?${new URLSearchParams({ embed: 'true', layout: 'month_view', theme: 'light', name, 'skool-handle': handle })}`
 
 const EXPERIENCE = [
   { key: 'A', label: "I've built and launched apps before" },
@@ -16,13 +20,39 @@ const EXPERIENCE = [
   { key: 'C', label: "I've never built an app and want to learn" },
 ]
 
-type Step = 'intro' | 'name' | 'experience' | 'idea' | 'book'
-const ORDER: Step[] = ['intro', 'name', 'experience', 'idea', 'book']
+type Step = 'intro' | 'name' | 'handle' | 'experience' | 'idea' | 'book'
+const ORDER: Step[] = ['intro', 'name', 'handle', 'experience', 'idea', 'book']
+
+const HANDLE = /^[a-z0-9][a-z0-9._-]{1,59}$/
+/** "@Jane.Doe", "skool.com/@jane.doe" or "jane.doe" → "jane.doe" (same rule as the server). */
+const cleanHandle = (raw: string) =>
+  raw.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^(www\.)?skool\.com\//, '').replace(/^@/, '').replace(/[/?#].*$/, '')
+
+/** Booking confirmations posted by the calendar embed (Calendly or Cal.com). */
+function bookingFrom(e: MessageEvent): { provider: string; detail?: Record<string, string> } | null {
+  let host = ''
+  try { host = new URL(e.origin).hostname } catch { return null }
+  const d = e.data as Record<string, unknown> | null
+  if (!d || typeof d !== 'object') return null
+  if (host.endsWith('calendly.com') && d.event === 'calendly.event_scheduled') {
+    const p = (d.payload ?? {}) as { event?: { uri?: string }; invitee?: { uri?: string } }
+    return { provider: 'calendly', detail: { event: String(p.event?.uri ?? ''), invitee: String(p.invitee?.uri ?? '') } }
+  }
+  if ((host === 'cal.com' || host.endsWith('.cal.com')) && typeof d.type === 'string' && /^booking(Successful|SuccessfulV2)$/.test(d.type)) {
+    // bookingSuccessful carries { booking }, bookingSuccessfulV2 carries the booking itself
+    const raw = (d.data ?? {}) as { uid?: string; startTime?: string; booking?: { uid?: string; startTime?: string } }
+    const bk = raw.booking ?? raw
+    return { provider: 'cal.com', detail: { uid: String(bk.uid ?? ''), start: String(bk.startTime ?? '') } }
+  }
+  return null
+}
 
 export function WelcomeFlow() {
   const [step, setStep] = useState<Step>('intro')
   const [dir, setDir] = useState<1 | -1>(1)
   const [name, setName] = useState('')
+  const [handle, setHandle] = useState('')
+  const [booked, setBooked] = useState(false)
   const [experience, setExperience] = useState('')
   const [idea, setIdea] = useState('')
   const [error, setError] = useState('')
@@ -34,8 +64,30 @@ export function WelcomeFlow() {
   const finish = (finalIdea: string) => {
     setIdea(finalIdea)
     go('book')
-    void saveWelcome({ name, experience, idea: finalIdea })
+    void saveWelcome({ handle: cleanHandle(handle), name, experience, idea: finalIdea })
   }
+
+  // Coming from the Vault: /welcome?h=handle&n=Name fills those in
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const h = cleanHandle(q.get('h') ?? '')
+    if (HANDLE.test(h)) setHandle(h)
+    const n = (q.get('n') ?? '').trim().slice(0, 80)
+    if (n) setName(n)
+  }, [])
+
+  // The calendar embed tells us when the call is booked
+  useEffect(() => {
+    if (step !== 'book') return
+    const onMessage = (e: MessageEvent) => {
+      const b = bookingFrom(e)
+      if (!b || booked) return
+      setBooked(true)
+      void welcomeBooked({ handle: cleanHandle(handle), ...b })
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [step, handle, booked])
 
   useEffect(() => { if (step === 'book') confetti() }, [step])
 
@@ -80,7 +132,7 @@ export function WelcomeFlow() {
               <p className="mb-4 text-13 font-medium uppercase tracking-[0.08em] text-blue">Welcome to the Private Community</p>
               <h1 className="text-32 font-semibold text-ink sm:text-48">Welcome in. 👋</h1>
               <p className="mt-4 max-w-[520px] text-16 text-body sm:text-20 sm:leading-[30px]">
-                Let&rsquo;s book your onboarding call, so I can help you get to your first paying customers. Three quick questions, under a minute.
+                Let&rsquo;s book your onboarding call, so I can help you get to your first paying customers. Four quick questions, under a minute.
               </p>
               <Primary onClick={() => go('name')} className="mt-8">Let&rsquo;s go</Primary>
               <Hint>press <Kbd>Enter ↵</Kbd></Hint>
@@ -89,7 +141,7 @@ export function WelcomeFlow() {
           )}
 
           {step === 'name' && (
-            <form onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return setError('Pop your name in first.'); go('experience') }}>
+            <form onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return setError('Pop your name in first.'); go('handle') }}>
               <Question n={1}>What&rsquo;s your first name?</Question>
               <AutoInput value={name} onChange={setName} placeholder="Type your name here" autoComplete="given-name" />
               {error && <p className="mt-3 text-14 text-danger">{error}</p>}
@@ -98,9 +150,23 @@ export function WelcomeFlow() {
             </form>
           )}
 
+          {step === 'handle' && (
+            <form onSubmit={(e) => { e.preventDefault(); if (!HANDLE.test(cleanHandle(handle))) return setError('Enter your Skool handle, the part after skool.com/@.'); setHandle(cleanHandle(handle)); go('experience') }}>
+              <Question n={2}>Nice to meet you, {first || 'friend'}. What&rsquo;s your Skool handle?</Question>
+              <p className="mt-3 text-16 text-muted">It&rsquo;s the part after <span className="text-body">skool.com/@</span> in your profile link, so I can match your call to your account.</p>
+              <div className="mt-8 flex items-end gap-1">
+                <span className="pb-2.5 text-24 text-faint sm:text-32">@</span>
+                <AutoInput value={handle} onChange={setHandle} placeholder="your-handle" autoComplete="username" className="mt-0" />
+              </div>
+              {error && <p className="mt-3 text-14 text-danger">{error}</p>}
+              <Primary type="submit" className="mt-8">OK <Check size={16} strokeWidth={2} aria-hidden /></Primary>
+              <Hint>press <Kbd>Enter ↵</Kbd></Hint>
+            </form>
+          )}
+
           {step === 'experience' && (
             <>
-              <Question n={2}>Nice to meet you, {first || 'friend'}. Have you built an app before?</Question>
+              <Question n={3}>Have you built an app before?</Question>
               <div className="mt-8 flex max-w-[520px] flex-col gap-2.5" role="radiogroup">
                 {EXPERIENCE.map((o) => {
                   const on = experience === o.label
@@ -127,7 +193,7 @@ export function WelcomeFlow() {
 
           {step === 'idea' && (
             <form onSubmit={(e) => { e.preventDefault(); if (!idea.trim()) return setError('Write a sentence, or just say "No".'); finish(idea.trim()) }}>
-              <Question n={3}>In one sentence, do you know what you want to build?</Question>
+              <Question n={4}>In one sentence, do you know what you want to build?</Question>
               <p className="mt-3 text-16 text-muted">Say &ldquo;No&rdquo; if you don&rsquo;t have an idea yet. We&rsquo;ll help with this!</p>
               <AutoInput value={idea} onChange={setIdea} placeholder="e.g. A CRM for plumbers" />
               {error && <p className="mt-3 text-14 text-danger">{error}</p>}
@@ -146,21 +212,16 @@ export function WelcomeFlow() {
               <p className="text-48">🎉</p>
               <h1 className="mt-3 text-32 font-semibold text-ink sm:text-48">Book your welcome call!</h1>
               <p className="mx-auto mt-4 max-w-[520px] text-16 text-body">
-                {first ? `You're all set, ${first}. ` : ''}Pick a time that suits you and we&rsquo;ll plan your first steps together.
+                {booked
+                  ? `Booked! See you on the call${first ? `, ${first}` : ''}. Check your email for the invite.`
+                  : <>{first ? `You're all set, ${first}. ` : ''}Pick a time that suits you and we&rsquo;ll plan your first steps together.</>}
               </p>
               <div className="mx-auto mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-box border border-hairline px-4 py-2 text-14 text-body">
                 <span className="flex items-center gap-1.5 font-medium text-ink"><CalendarDays size={15} strokeWidth={1.75} aria-hidden /> {CALL.title}</span>
                 <span className="flex items-center gap-1.5 text-muted"><Clock size={15} strokeWidth={1.75} aria-hidden /> {CALL.minutes} min</span>
               </div>
               <div className="mx-auto mt-8 w-full max-w-[760px] overflow-hidden rounded-box border border-hairline bg-surface shadow-float">
-                {CALENDAR_EMBED_URL ? (
-                  <iframe src={CALENDAR_EMBED_URL} title={`Book: ${CALL.title}`} className="h-[680px] w-full border-0" />
-                ) : (
-                  <div className="flex h-[420px] flex-col items-center justify-center gap-2 bg-row-hover text-14 text-faint">
-                    <CalendarDays size={28} strokeWidth={1.5} aria-hidden />
-                    The booking calendar appears here.
-                  </div>
-                )}
+                <iframe src={calendarUrl(name.trim(), cleanHandle(handle))} title={`Book: ${CALL.title}`} className="h-[700px] w-full border-0" />
               </div>
             </div>
           )}
@@ -193,7 +254,7 @@ function Question({ n, children }: { n: number; children: ReactNode }) {
   )
 }
 
-function AutoInput({ value, onChange, placeholder, autoComplete }: { value: string; onChange: (v: string) => void; placeholder: string; autoComplete?: string }) {
+function AutoInput({ value, onChange, placeholder, autoComplete, className = 'mt-8' }: { value: string; onChange: (v: string) => void; placeholder: string; autoComplete?: string; className?: string }) {
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => { const t = setTimeout(() => ref.current?.focus(), 350); return () => clearTimeout(t) }, [])
   return (
@@ -204,7 +265,7 @@ function AutoInput({ value, onChange, placeholder, autoComplete }: { value: stri
       placeholder={placeholder}
       autoComplete={autoComplete ?? 'off'}
       maxLength={300}
-      className="mt-8 w-full rounded-none border-0 border-b-2 border-blue-edge bg-transparent pb-2 text-24 text-ink outline-none focus:outline-none focus-visible:outline-none placeholder:text-ghost focus:border-blue sm:text-32"
+      className={`${className} w-full rounded-none border-0 border-b-2 border-blue-edge bg-transparent pb-2 text-24 text-ink outline-none focus:outline-none focus-visible:outline-none placeholder:text-ghost focus:border-blue sm:text-32`}
     />
   )
 }

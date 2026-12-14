@@ -3,6 +3,7 @@ import { randomUUID, scryptSync, timingSafeEqual, randomBytes } from 'node:crypt
 import { createClient } from '@supabase/supabase-js'
 import { siteDb } from '@/lib/store'
 import type { VaultUser } from '@/lib/vault-auth'
+import { welcomeStatus } from '@/lib/welcome'
 
 // Member accounts and everything they save, in the skool-waitlist Supabase project
 // (supabase/migrations/20261109000000_vault_accounts.sql). Passwords live in Supabase Auth.
@@ -14,6 +15,8 @@ export type MemberState = {
   progress: Record<string, { startedAt: string; lastTab: string | null; checked: Record<string, string> }>
   activeDays: string[]
   savedDesigns: string[]
+  /** The /welcome flow: answered the questions, booked the welcome call. Null if unknown. */
+  welcome?: { answered: boolean; booked: boolean } | null
 }
 
 export class MemberError extends Error {
@@ -129,7 +132,9 @@ export async function memberState(user: VaultUser): Promise<MemberState | null> 
   // a light "last seen", at most every 10 minutes
   void db.from('vault_members').update({ last_seen_at: new Date().toISOString() }).eq('user_id', user.id)
     .lt('last_seen_at', new Date(Date.now() - 10 * 60_000).toISOString()).then(() => {})
-  return (data as MemberState) ?? null
+  const state = (data as MemberState) ?? null
+  if (state) state.welcome = await welcomeStatus(state.profile.skool_handle)
+  return state
 }
 
 /** The member's local date (YYYY-MM-DD), if it's within a day of the server's; otherwise today (UTC). */
