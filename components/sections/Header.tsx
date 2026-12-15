@@ -34,6 +34,15 @@ export function Header() {
 
   return (
     <>
+      {phase === 'open' && (
+        <a href={offer.skoolUrl} className="flex h-9 items-center justify-center gap-2 border-b border-hairline bg-ink px-4 text-13 text-white/80 hover:text-white">
+          <span className="live-dot" aria-hidden />
+          <span className="truncate">
+            <span className="font-medium text-white">Doors are open:</span> {usd(offer.foundingMonthly)}/month for the first {offer.foundingSeats} members, until {offer.foundingEnds}
+          </span>
+          <span className="flex-none font-medium text-white"><span className="max-sm:hidden">Join now </span>→</span>
+        </a>
+      )}
       {phase === 'waitlist' && (
         <div className="flex h-9 items-center justify-center gap-2 border-b border-hairline px-4 text-13 text-muted">
           <span className="truncate">

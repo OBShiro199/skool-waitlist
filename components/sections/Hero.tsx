@@ -3,42 +3,59 @@ import { WaitlistForm } from '@/components/ui/WaitlistForm'
 import Image from 'next/image'
 import { Check } from 'lucide-react'
 import { AsciiField } from '@/components/ui/AsciiField'
+import { serverPhase } from '@/lib/phase'
 
 export function Hero() {
+  const open = serverPhase() === 'open'
   return (
     <section id="top" className="relative overflow-hidden px-4 pt-14 md:px-8 md:pt-20">
       <AsciiField className="absolute inset-x-0 top-0 h-[640px] w-full" />
       <div className="relative mx-auto flex max-w-[720px] flex-col items-center text-center">
-        <div className="laser laser-slow w-full max-w-[440px] rounded-box border border-blue-edge bg-blue-soft px-4 py-3 text-left">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-13">
-            <span className="flex items-center gap-1.5 text-muted">
-              A private
+        {open ? (
+          <div className="laser laser-slow w-full max-w-[460px] rounded-box border border-blue-edge bg-blue-soft px-4 py-3">
+            <p className="flex items-center justify-center gap-2 text-14 font-medium text-ink">
+              <span className="live-dot" aria-hidden /> Doors are open
+              <span className="font-normal text-muted">· private</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logos/skool.png" alt="Skool" width={50} height={16} className="h-4 w-auto" />
-              community
-            </span>
-            <span className="num text-muted">
-              <span className="text-ink">{offer.earlySlotsTaken}</span>/{offer.earlySlots} taken
-            </span>
+              <span className="font-normal text-muted">community</span>
+            </p>
+            <p className="num mt-1.5 text-13 text-muted">
+              Founding price {usd(offer.foundingMonthly)}/month instead of <s>{usd(offer.monthlyPrice)}</s> · first {offer.foundingSeats} members · until {offer.foundingEnds}
+            </p>
           </div>
-          <div
-            className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-white"
-            role="progressbar"
-            aria-label={`${offer.earlySlotsTaken} of ${offer.earlySlots} slots taken`}
-            aria-valuemin={0}
-            aria-valuemax={offer.earlySlots}
-            aria-valuenow={offer.earlySlotsTaken}
-          >
-            <div className="h-full rounded-full bg-blue" style={{ width: `${(offer.earlySlotsTaken / offer.earlySlots) * 100}%` }} />
+        ) : (
+          <div className="laser laser-slow w-full max-w-[440px] rounded-box border border-blue-edge bg-blue-soft px-4 py-3 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-13">
+              <span className="flex items-center gap-1.5 text-muted">
+                A private
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logos/skool.png" alt="Skool" width={50} height={16} className="h-4 w-auto" />
+                community
+              </span>
+              <span className="num text-muted">
+                <span className="text-ink">{offer.earlySlotsTaken}</span>/{offer.earlySlots} taken
+              </span>
+            </div>
+            <div
+              className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-white"
+              role="progressbar"
+              aria-label={`${offer.earlySlotsTaken} of ${offer.earlySlots} slots taken`}
+              aria-valuemin={0}
+              aria-valuemax={offer.earlySlots}
+              aria-valuenow={offer.earlySlotsTaken}
+            >
+              <div className="h-full rounded-full bg-blue" style={{ width: `${(offer.earlySlotsTaken / offer.earlySlots) * 100}%` }} />
+            </div>
+            <p className="num mt-2.5 flex items-center gap-2 text-13 text-muted">
+              <span className="live-dot" aria-hidden />
+              <span>
+                <span className="font-medium text-ink">First {offer.earlySlots} early birds:</span> {usd(offer.foundingMonthly)}/month instead of{' '}
+                <s>{usd(offer.monthlyPrice)}</s>
+              </span>
+            </p>
           </div>
-          <p className="num mt-2.5 flex items-center gap-2 text-13 text-muted">
-            <span className="live-dot" aria-hidden />
-            <span>
-              <span className="font-medium text-ink">First {offer.earlySlots} early birds:</span> {usd(offer.foundingMonthly)}/month instead of{' '}
-              <s>{usd(offer.monthlyPrice)}</s>
-            </span>
-          </p>
-        </div>
+        )}
         <h1 className="mt-7 text-32 md:text-48">Build a profitable <span className="whitespace-nowrap">$10K p/m SaaS</span> with AI. Watch me do it live.</h1>
         <p className="mt-5 max-w-[60ch] text-16 text-body">
           Get your first 10 paying customers or your money back. You get {offer.leadsLabel} verified B2B leads, a 40-lesson course
@@ -54,8 +71,8 @@ export function Hero() {
         </ul>
         <div id="join" className="laser mt-8 w-full max-w-[520px] border border-hairline bg-surface p-5 text-left md:p-6">
           <div className="mb-3 flex items-center justify-between text-13">
-            <span className="font-medium text-ink">Join the waitlist</span>
-            <span className="text-faint">{offer.foundingSeats} founding spots</span>
+            <span className="font-medium text-ink">{open ? 'Doors are open' : 'Join the waitlist'}</span>
+            <span className="text-faint">{open ? `First ${offer.foundingSeats} members` : `${offer.foundingSeats} founding spots`}</span>
           </div>
           <WaitlistForm location="hero" inputId="email-hero" />
         </div>

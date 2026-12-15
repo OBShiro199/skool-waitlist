@@ -3,18 +3,18 @@ import { offer, usd } from './offer'
 export const faq = [
   {
     id: 'what',
-    q: 'What do I get when doors open?',
+    q: 'What do I get when I join?',
     a: 'Everything at once: the live $10K build, daily calls Monday to Friday, unlimited Q&A, private DMs for your first 30 days, the 40-lesson course, 10M+ verified leads, 20 clone-ready apps, 7 tool guides and the founding bonuses.',
   },
   {
     id: 'when',
-    q: 'When do doors open, and for how long?',
-    a: `Soon. Waitlist members get the date first, by email. Once doors open, the founding price is available for ${offer.foundingDays} days or until ${offer.foundingSeats} people have joined, whichever comes first.`,
+    q: 'How long are doors open?',
+    a: `Doors are open now. The founding price of ${usd(offer.foundingMonthly)}/month is available until 23:59 UK on ${offer.foundingEnds}, or until ${offer.foundingSeats} people have joined, whichever comes first. After that it's ${usd(offer.monthlyPrice)}/month.`,
   },
   {
     id: 'after',
-    q: 'What happens after I join the waitlist?',
-    a: 'You get a confirmation email now, an email with the date before doors open, and another the moment they do. Waitlist members hear first, so founding spots go to them first.',
+    q: 'What happens after I join?',
+    a: 'You get instant access to the community on Skool: the course, the calls, the leads and the apps. Then book your 15-minute welcome call so we can plan your first steps together.',
   },
   {
     id: 'code',

@@ -12,7 +12,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://buildsoftwaresolo.com'),
-  title: `${offer.name} · Waitlist`,
+  title: `${offer.name} · Doors are open`,
   description,
   alternates: { canonical: '/' },
   openGraph: { title: offer.name, description, url: '/', siteName: offer.name, type: 'website' },

@@ -265,7 +265,7 @@ function AutoInput({ value, onChange, placeholder, autoComplete, className = 'mt
       placeholder={placeholder}
       autoComplete={autoComplete ?? 'off'}
       maxLength={300}
-      className={`${className} w-full rounded-none border-0 border-b-2 border-blue-edge bg-transparent pb-2 text-24 text-ink outline-none focus:outline-none focus-visible:outline-none placeholder:text-ghost focus:border-blue sm:text-32`}
+      className={`underline-input ${className} w-full rounded-none border-0 border-b-2 border-blue-edge bg-transparent pb-2 text-24 text-ink outline-none focus:outline-none focus-visible:outline-none placeholder:text-ghost focus:border-blue sm:text-32`}
     />
   )
 }

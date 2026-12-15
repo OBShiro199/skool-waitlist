@@ -37,7 +37,7 @@ export default function Page() {
         <Curriculum />
         <Apps />
         <Inside />
-        <CtaBand label="Don't miss the doors" title={`Waitlist members get in first, at ${usd(offer.foundingMonthly)}/month.`} location="inside" />
+        <CtaBand label="Doors are open" title={`Join now at ${usd(offer.foundingMonthly)}/month. The founding price ends ${offer.foundingEnds}.`} location="inside" />
         <Pricing />
         <Faq />
         <StillDeciding />

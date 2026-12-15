@@ -33,18 +33,18 @@ export function WaitlistForm({ location, inputId }: { location: string; inputId?
   if (phase !== 'waitlist') {
     const open = phase === 'open'
     return (
-      <div className="flex flex-col items-start gap-2">
+      <div className="flex w-full flex-col items-stretch gap-2">
         <a
           href={offer.skoolUrl}
-          className="btn btn-primary btn-lg min-w-60"
+          className="btn btn-lg w-full !h-14 !border-ink !bg-ink !text-16 !font-semibold !text-white transition-transform hover:-translate-y-px hover:!bg-[#1c1d1f]"
           onClick={() => track('cta_click', { location, phase })}
         >
-          <span className="btn-label">{open ? `Join now: ${usd(offer.foundingMonthly)}/month` : 'Join the community'}</span>
+          <span className="btn-label">{open ? `Join the community for ${usd(offer.foundingMonthly)}/month →` : 'Join the community →'}</span>
         </a>
         <p className="text-13 text-faint">
           {open
-            ? `Founding price for ${offer.foundingDays} days · first ${offer.foundingSeats} only`
-            : `${usd(offer.monthlyPrice)}/month or ${usd(offer.annualPrice)}/year · cancel anytime`}
+            ? `Founding price, locked in · first ${offer.foundingSeats} members · until ${offer.foundingEnds} · 30-day money-back guarantee`
+            : `${usd(offer.monthlyPrice)}/month · cancel anytime`}
         </p>
       </div>
     )

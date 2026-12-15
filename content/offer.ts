@@ -11,6 +11,8 @@ export const offer = {
   /** Not announced yet. While null, no date or countdown appears anywhere. */
   doorsOpenAt: null as string | null,
   foundingDays: 7,
+  /** When the founding price ends (23:59 UK). */
+  foundingEnds: '31 December',
   foundingSeats: 100,
   /** Hero progress bar. Update by hand so it always matches real numbers. */
   earlySlots: 20,
