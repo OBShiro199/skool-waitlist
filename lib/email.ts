@@ -2,6 +2,7 @@ import 'server-only'
 import { Resend } from 'resend'
 import { offer } from '@/content/offer'
 import { confirmationHtml, confirmationSubject, confirmationText } from '@/emails/confirmation'
+import { bookHtml, bookSubject, bookText } from '@/emails/book'
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 // Sent from the subdomain verified in Resend; replies go to the main address.
@@ -25,6 +26,17 @@ export async function sendConfirmation(email: string) {
   // Every signup goes into the Resend segment the launch broadcasts are sent to. A failure here
   // must not fail the signup; it can be backfilled from waitlist_signups later.
   await addToWaitlistSegment(email).catch(() => {})
+}
+
+/** The thank-you email from /book, with the playbook link. */
+export async function sendBookEmail(email: string) {
+  const text = bookText()
+  if (!resend) {
+    console.log(`\n[email:dev] to ${email}\nSubject: ${bookSubject}\n\n${text}\n`)
+    return
+  }
+  const { error } = await resend.emails.send({ from, to: email, replyTo: offer.contactEmail, subject: bookSubject, text, html: bookHtml() })
+  if (error) throw new Error(error.message)
 }
 
 const notifyTo = process.env.NOTIFY_EMAIL ?? 'oburt5669@gmail.com'
