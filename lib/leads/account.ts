@@ -6,6 +6,10 @@ import type { VaultUser } from '@/lib/vault-auth'
 // database (supabase/migrations/*_vault_leads.sql and *_vault_accounts.sql), keyed by the member's
 // user id. In local development without a database they live in memory.
 export const MONTHLY_EXPORTS = 5000
+/** Accounts with no monthly export limit, by Skool handle. */
+const UNLIMITED_EXPORTS = new Set(['norbury'])
+/** This member's monthly export allowance: 5,000, or effectively unlimited for the accounts above. */
+export const exportLimit = (user: { handle: string }) => (UNLIMITED_EXPORTS.has(user.handle) ? 100_000_000 : MONTHLY_EXPORTS)
 export const LIST_MAX = 5000
 
 type Mem = {

@@ -6,7 +6,7 @@ import { tokenAllowed } from '@/lib/mcp/members'
 import { idsFor, plan, previewRow, rowsFor, searchSchema, type Plan } from '@/lib/mcp/leads'
 import { downloadUrl } from '@/lib/mcp/download'
 import { VIEW_HTML, VIEW_URI } from '@/lib/mcp/view'
-import { exportedThisMonth, logExport, MONTHLY_EXPORTS, nextReset } from '@/lib/leads/account'
+import { exportedThisMonth, exportLimit, logExport, nextReset } from '@/lib/leads/account'
 import { facetsFor } from '@/lib/leads/facets'
 import { toCsv } from '@/lib/leads/csv'
 import { DATASETS, type DatasetId } from '@/lib/leads/datasets'
@@ -45,7 +45,8 @@ function unmatchedNote(p: Plan) {
 
 async function allowance(m: Member) {
   const used = await exportedThisMonth(m)
-  return { used, limit: MONTHLY_EXPORTS, remaining: Math.max(0, MONTHLY_EXPORTS - used), resets: nextReset().toISOString() }
+  const limit = exportLimit(m)
+  return { used, limit, remaining: Math.max(0, limit - used), resets: nextReset().toISOString() }
 }
 
 const INSTRUCTIONS = `Build Software Solo Leads: B2B contact search for Vault members over two databases, UK & Europe (3.7M leads, "uk-eu") and the United States (6.2M, "us"). Contact details (mobiles, emails) are only ever delivered in CSV exports.
