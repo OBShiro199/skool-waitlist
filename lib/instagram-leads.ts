@@ -36,3 +36,22 @@ export async function markBookSent(id: string) {
   if (!db) return
   await db.from('instagram_leads').update({ email_sent_at: new Date().toISOString() }).eq('id', id)
 }
+
+export type InstagramLeadRow = { email: string; created_at: string; country: string | null; utm_source: string | null; utm_campaign: string | null; requests: number; email_sent_at: string | null }
+
+/** Every Instagram lead, newest first (admin page). */
+export async function listInstagramLeads(): Promise<InstagramLeadRow[]> {
+  const db = siteDb()
+  if (!db) return []
+  const out: InstagramLeadRow[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db
+      .from('instagram_leads')
+      .select('email, created_at, country, utm_source, utm_campaign, requests, email_sent_at')
+      .order('created_at', { ascending: false })
+      .range(from, from + 999)
+    if (error) throw new Error(error.message)
+    out.push(...((data ?? []) as InstagramLeadRow[]))
+    if (!data || data.length < 1000) return out
+  }
+}
