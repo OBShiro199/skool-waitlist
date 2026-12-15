@@ -4,12 +4,15 @@ import { createClient } from '@supabase/supabase-js'
 import { siteDb } from '@/lib/store'
 import type { VaultUser } from '@/lib/vault-auth'
 import { welcomeStatus } from '@/lib/welcome'
+import { isAdminEmail } from '@/lib/admin-email'
 
 // Member accounts and everything they save, in the skool-waitlist Supabase project
 // (supabase/migrations/20261109000000_vault_accounts.sql). Passwords live in Supabase Auth.
 // Without a database (local development) accounts are kept in memory so the UI can be exercised.
 
 export type MemberState = {
+  /** Signed in with an admin email: shows the Admin page. */
+  admin?: boolean
   profile: { user_id: string; skool_handle: string; email: string; display_name: string; role: string; status: string; tour_done: boolean; active_app: string | null; created_at: string }
   commitments: Record<string, { typedName: string; signature: string; signedAt: string }>
   progress: Record<string, { startedAt: string; lastTab: string | null; checked: Record<string, string> }>
@@ -126,14 +129,21 @@ export async function changePassword(user: VaultUser, current: string, next: str
 
 export async function memberState(user: VaultUser): Promise<MemberState | null> {
   const db = dbOrMem()
-  if (!db) return mem.get(user.id)?.state ?? null
+  if (!db) {
+    const st = mem.get(user.id)?.state ?? null
+    if (st) st.admin = isAdminEmail(st.profile.email)
+    return st
+  }
   const { data, error } = await db.rpc('vault_member_state', { p_user: user.id })
   if (error) throw new MemberError('db', 'Could not load your progress.', 502)
   // a light "last seen", at most every 10 minutes
   void db.from('vault_members').update({ last_seen_at: new Date().toISOString() }).eq('user_id', user.id)
     .lt('last_seen_at', new Date(Date.now() - 10 * 60_000).toISOString()).then(() => {})
   const state = (data as MemberState) ?? null
-  if (state) state.welcome = await welcomeStatus(state.profile.skool_handle)
+  if (state) {
+    state.welcome = await welcomeStatus(state.profile.skool_handle)
+    state.admin = isAdminEmail(state.profile.email)
+  }
   return state
 }
 

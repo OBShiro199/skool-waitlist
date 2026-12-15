@@ -3,6 +3,7 @@ import { applyOp, createMember } from '@/lib/vault-members'
 import { limited } from '@/lib/rate-limit'
 import { json } from '@/lib/leads/guard'
 import { body, clientIp, handle, str } from '@/lib/vault-route'
+import { removeFromWaitlistSegment } from '@/lib/email'
 
 // Create an account: Skool handle, name, email, password, and the member code from the Skool DM.
 export async function POST(req: Request) {
@@ -22,6 +23,8 @@ export async function POST(req: Request) {
       return json({ error: 'wrong_code', message: 'That member code does not match the one in your Skool DM.' }, 401)
     }
     const user = await createMember({ handle: handleName, email, password, name })
+    // a Vault member has joined Skool: stop the launch ("join now") emails to this address
+    await removeFromWaitlistSegment(email).catch(() => {})
     await startSession(user)
     // progress this browser kept before accounts existed
     if (b.import && typeof b.import === 'object') await applyOp(user, { op: 'import', data: b.import as Record<string, unknown> }).catch(() => {})

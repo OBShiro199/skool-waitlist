@@ -58,6 +58,16 @@ export async function notifyOwner(s: { email: string; location: string; ref?: st
 export const WAITLIST_SEGMENT_ID = process.env.RESEND_SEGMENT_ID ?? 'a5d5f507-4fc5-431b-b8cd-506dd46fa149'
 
 /** Adds an email to the waitlist segment. Returns 'added', 'exists' or the error message. */
+/** Takes someone off the launch emails' segment (they've joined, so the "join now" emails stop). */
+export async function removeFromWaitlistSegment(email: string): Promise<string> {
+  if (!process.env.RESEND_API_KEY) return 'no RESEND_API_KEY'
+  const r = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/segments/${WAITLIST_SEGMENT_ID}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+  })
+  return r.ok ? 'removed' : r.status === 404 ? 'not on the list' : `resend ${r.status}`
+}
+
 export async function addToWaitlistSegment(email: string): Promise<string> {
   if (!resend) return 'no RESEND_API_KEY'
   const { error } = await resend.contacts.create({ email, unsubscribed: false, segments: [{ id: WAITLIST_SEGMENT_ID }] })
