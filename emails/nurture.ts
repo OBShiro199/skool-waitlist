@@ -25,11 +25,9 @@ function bodyHtml(text: string) {
       // a copy-paste Claude prompt: first line names the job, the rest is the prompt
       const job = lines[0].slice(8)
       const prompt = lines.slice(1).map(esc).join('<br>')
-      out.push(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;border:1px solid #e6e4dd;border-radius:10px;background:#faf9f5;"><tr><td style="padding:16px 18px;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="vertical-align:middle;padding-right:10px;"><img src="${CLAUDE_LOGO}" width="22" height="22" alt="Claude" style="display:block;border:0;border-radius:5px;"></td><td style="vertical-align:middle;font-size:15px;line-height:22px;font-weight:600;color:${c.ink};">Use this prompt to get ${esc(job)} done</td></tr></table>
-<div style="margin-top:12px;padding:12px 14px;background:#ffffff;border:1px solid #ecebe6;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:20px;color:${c.ink};">${prompt}</div>
-<p style="margin:10px 0 0;font-size:13px;line-height:18px;color:${c.muted};">Copy it into Claude (claude.ai) and fill in the brackets.</p>
-</td></tr></table>`)
+      out.push(`<p style="margin:28px 0 10px;font-size:19px;line-height:26px;font-weight:600;letter-spacing:-0.015em;color:${c.ink};"><img src="${CLAUDE_LOGO}" width="18" height="18" alt="" style="display:inline-block;vertical-align:-2px;margin-right:8px;border:0;border-radius:4px;">Use this prompt to get ${esc(job)} done</p>
+<p style="margin:0 0 8px;padding:14px 16px;background:#f5f5f4;border-radius:8px;color:${c.ink};">${prompt}</p>
+<p style="margin:0 0 18px;font-size:14px;line-height:20px;color:${c.muted};">Paste it into Claude and fill in the brackets.</p>`)
     } else if (link) {
       out.push(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;"><tr><td style="background:${c.ink};border-radius:8px;"><a href="${link[2]}" style="display:inline-block;padding:14px 22px;font-family:${font};font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;">${inline(link[1])} &rarr;</a></td></tr></table>`)
     } else if (lines.length === 1 && /^\*\*[^*]+\*\*$/.test(block)) {
@@ -97,6 +95,9 @@ Want me to check your idea for you? I do it live every week inside my private co
 
 Join the private community: ${JOIN_URL}
 
+PROMPT: your idea research
+I've worked in [your industries]. List 10 B2B software tools businesses in those industries already pay $29+/month for. For each: the job it does, 2 real competitors with their prices, and one way I could rebuild it for a single niche. Then pick the 3 best ideas for a solo founder and tell me why.
+
 **Why copy?**
 
 A competitor with paying customers has already proved the market for you, on their own Stripe account. So you don't copy their product. You copy the market, then change one thing: the industry, the audience or the price.
@@ -117,9 +118,6 @@ One warning: check recent revenue, not all-time. A clone can show $28K all-time 
 - Pick 3 industries you know from past jobs
 - Pick 4 jobs they pay for (missed calls, quotes, reviews, invoices)
 - Check each pair for 2 signs of paying proof
-
-PROMPT: your idea research
-I've worked in [your industries]. List 10 B2B software tools businesses in those industries already pay $29+/month for. For each: the job it does, 2 real competitors with their prices, and one way I could rebuild it for a single niche. Then pick the 3 best ideas for a solo founder and tell me why.
 
 "Missed-call booking for plumbers" beats "AI assistant for small businesses" every time.
 

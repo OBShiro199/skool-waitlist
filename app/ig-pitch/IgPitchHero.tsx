@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import Image from 'next/image'
-import { Check, MailCheck } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { offer, usd } from '@/content/offer'
 import { WaitlistForm } from '@/components/ui/WaitlistForm'
 import { confetti } from '@/lib/confetti'
@@ -22,8 +22,8 @@ export function IgPitchHero() {
   return (
     <section id="top" className="px-4 pt-10 md:px-8 md:pt-16">
       <div className="mx-auto flex max-w-[720px] flex-col items-center text-center">
-        <p className="flex items-center gap-2 rounded-full border border-hairline bg-[#f6fbf7] px-4 py-2 text-14 text-ink" role="status">
-          <MailCheck size={18} className="text-success" aria-hidden /> Your free playbook is on its way. Check your inbox.
+        <p className="flex items-center gap-1.5 whitespace-nowrap text-14 text-muted" role="status">
+          <Check size={16} strokeWidth={2} className="text-success" aria-hidden /> Playbook sent. Check your inbox.
         </p>
         <h1 className="mt-7 text-32 md:text-48">You’ve got the playbook. Now build it with me, live.</h1>
         <p className="mt-5 max-w-[58ch] text-16 text-body md:text-[18px]">
