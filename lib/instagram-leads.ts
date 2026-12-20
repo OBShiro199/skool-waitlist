@@ -69,7 +69,7 @@ export async function runNurture(now = new Date()) {
   const { NURTURE_EMAILS } = await import('@/emails/nurture')
   const { sendNurtureEmail } = await import('@/lib/email')
   const db = siteDb()
-  if (!db) return { due: 0, sent: 0, failed: 0 }
+  if (!db) return { due: 0, sent: 0, failed: 0, skipped: 0 }
   const leads: { id: string; email: string; created_at: string; nurture_sent: number; nurture_last_at: string | null }[] = []
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db
@@ -83,8 +83,23 @@ export async function runNurture(now = new Date()) {
     leads.push(...(data ?? []))
     if (!data || data.length < 1000) break
   }
-  let due = 0, sent = 0, failed = 0
+  // Never send the Instagram lessons to anyone on the waitlist or with a Vault login: they get
+  // the launch emails, or they're already members. If either list fails to load, send nothing.
+  const skip = new Set<string>()
+  for (const table of ['waitlist_signups', 'vault_members']) {
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from(table).select('email').range(from, from + 999)
+      if (error) throw new Error(`${table}: ${error.message}`)
+      for (const r of data ?? []) if (r.email) skip.add(String(r.email).trim().toLowerCase())
+      if (!data || data.length < 1000) break
+    }
+  }
+  let due = 0, sent = 0, failed = 0, skipped = 0
   for (const l of leads) {
+    if (skip.has(l.email.trim().toLowerCase())) {
+      skipped++
+      continue
+    }
     const lesson = NURTURE_EMAILS[l.nurture_sent]
     if (utcDay(now) - utcDay(new Date(l.created_at)) < lesson.day) continue
     if (l.nurture_last_at && now.getTime() - new Date(l.nurture_last_at).getTime() < 36 * 3_600_000) continue
@@ -109,7 +124,7 @@ export async function runNurture(now = new Date()) {
     }
     await new Promise((r) => setTimeout(r, 120)) // Resend allows 10 requests a second
   }
-  return { due, sent, failed }
+  return { due, sent, failed, skipped }
 }
 
 /** "Reply stop": no more nurture lessons for this email. */
