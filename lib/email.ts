@@ -98,3 +98,14 @@ export async function notifyWelcome(a: { handle: string; name: string; experienc
   const { error } = await resend.emails.send({ from, to: notifyTo, subject: `New member onboarding: ${a.name}`, text })
   if (error) throw new Error(error.message)
 }
+
+/** One lesson of the Instagram nurture (emails/nurture.ts). */
+export async function sendNurtureEmail(email: string, lesson: import('@/emails/nurture').NurtureEmail) {
+  const { nurtureHtml, nurtureText } = await import('@/emails/nurture')
+  if (!resend) {
+    console.log(`\n[email:dev] to ${email}\nSubject: ${lesson.subject}\n`)
+    return
+  }
+  const { error } = await resend.emails.send({ from, to: email, replyTo: offer.contactEmail, subject: lesson.subject, text: nurtureText(lesson), html: nurtureHtml(lesson) })
+  if (error) throw new Error(error.message)
+}
