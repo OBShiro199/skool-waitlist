@@ -5,6 +5,7 @@
 
 const JOIN_URL = 'https://www.buildsoftwaresolo.com/skool'
 const HERO = 'https://www.buildsoftwaresolo.com/email/launch-hero.jpg'
+const CLAUDE_LOGO = 'https://www.buildsoftwaresolo.com/logos/claude.png'
 
 const c = { ink: '#08090a', body: '#3c4149', muted: '#62666d', faint: '#8a8f98', divider: '#efeff1' }
 const font = "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -20,7 +21,16 @@ function bodyHtml(text: string) {
   for (const block of text.split(/\n{2,}/)) {
     const lines = block.split('\n')
     const link = block.match(/^(.+): (https?:\/\/\S+)$/)
-    if (link) {
+    if (lines[0].startsWith('PROMPT: ')) {
+      // a copy-paste Claude prompt: first line names the job, the rest is the prompt
+      const job = lines[0].slice(8)
+      const prompt = lines.slice(1).map(esc).join('<br>')
+      out.push(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;border:1px solid #e6e4dd;border-radius:10px;background:#faf9f5;"><tr><td style="padding:16px 18px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="vertical-align:middle;padding-right:10px;"><img src="${CLAUDE_LOGO}" width="22" height="22" alt="Claude" style="display:block;border:0;border-radius:5px;"></td><td style="vertical-align:middle;font-size:15px;line-height:22px;font-weight:600;color:${c.ink};">Use this prompt to get ${esc(job)} done</td></tr></table>
+<div style="margin-top:12px;padding:12px 14px;background:#ffffff;border:1px solid #ecebe6;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:20px;color:${c.ink};">${prompt}</div>
+<p style="margin:10px 0 0;font-size:13px;line-height:18px;color:${c.muted};">Copy it into Claude (claude.ai) and fill in the brackets.</p>
+</td></tr></table>`)
+    } else if (link) {
       out.push(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;"><tr><td style="background:${c.ink};border-radius:8px;"><a href="${link[2]}" style="display:inline-block;padding:14px 22px;font-family:${font};font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;">${inline(link[1])} &rarr;</a></td></tr></table>`)
     } else if (lines.length === 1 && /^\*\*[^*]+\*\*$/.test(block)) {
       // a line that is all bold is a section heading
@@ -43,7 +53,8 @@ const FOOTER = `--
 Don't want these emails? Just reply "stop".
 You're getting this because you asked for the free playbook on Instagram.`
 
-export const nurtureText = (e: NurtureEmail) => `${e.text}\n\n${FOOTER}`
+export const nurtureText = (e: NurtureEmail) =>
+  `${e.text.replace(/^PROMPT: (.+)$/gm, 'Use this prompt in Claude to get $1 done:')}\n\n${FOOTER}`
 
 export function nurtureHtml(e: NurtureEmail) {
   return `<!doctype html>
@@ -106,6 +117,9 @@ One warning: check recent revenue, not all-time. A clone can show $28K all-time 
 - Pick 3 industries you know from past jobs
 - Pick 4 jobs they pay for (missed calls, quotes, reviews, invoices)
 - Check each pair for 2 signs of paying proof
+
+PROMPT: your idea research
+I've worked in [your industries]. List 10 B2B software tools businesses in those industries already pay $29+/month for. For each: the job it does, 2 real competitors with their prices, and one way I could rebuild it for a single niche. Then pick the 3 best ideas for a solo founder and tell me why.
 
 "Missed-call booking for plumbers" beats "AI assistant for small businesses" every time.
 

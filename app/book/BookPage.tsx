@@ -1,12 +1,9 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, useTransition } from 'react'
-import { ArrowRight, Check, MailCheck } from 'lucide-react'
-import { confetti } from '@/lib/confetti'
-import { offer, usd } from '@/content/offer'
+import { useEffect, useId, useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
+import { Check } from 'lucide-react'
 import { requestBook } from './actions'
-
-const COMMUNITY_URL = 'https://www.buildsoftwaresolo.com/skool'
 
 const inside = [
   'How to find $1M ideas people already pay for',
@@ -34,12 +31,7 @@ export function BookPage() {
   const [pending, start] = useTransition()
   const [renderedAt, setRenderedAt] = useState(0)
   const [utm, setUtm] = useState<Record<string, string | null>>({})
-  const done = useRef<HTMLDivElement>(null)
-
-  // after opting in, bring the 'sent' note and the community invite into view (phones)
-  useEffect(() => {
-    if (state === 'sent') done.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, [state])
+  const router = useRouter()
 
   useEffect(() => {
     setRenderedAt(Date.now())
@@ -54,8 +46,9 @@ export function BookPage() {
       const r = await requestBook({ email, company, renderedAt, ...utm })
       setState(r.status === 'ok' ? 'sent' : r.status)
       if (r.status === 'ok') {
-        setTimeout(() => confetti(innerWidth / 2, innerHeight * 0.35), 100)
         ;(window as unknown as { datafast?: (g: string) => void }).datafast?.('book_request')
+        // the playbook email is sent: pitch the community on its own page
+        router.push('/ig-pitch')
       }
     })
   }
@@ -100,28 +93,7 @@ export function BookPage() {
 
         <div className="mt-8">
           {state === 'sent' ? (
-            <div className="grid gap-3" ref={done}>
-              <div className="rounded-lg border border-hairline bg-[#f6fbf7] p-5" role="status">
-                <p className="flex items-center gap-2 text-16 font-semibold text-ink">
-                  <MailCheck size={20} className="text-success" aria-hidden /> Sent! Check your inbox.
-                </p>
-                <p className="mt-1.5 text-14 text-body">The playbook is on its way to {email}. Not there in a minute? Check promotions or spam.</p>
-              </div>
-              <div className="rounded-lg border border-ink p-5">
-                <p className="text-13 font-medium text-faint">One more thing</p>
-                <p className="mt-1.5 text-20 font-semibold tracking-[-0.02em] text-ink">Want to build it with me, live?</p>
-                <p className="mt-1.5 text-14 text-body">
-                  Join my private community: weekly live calls and workshops, a 40-lesson course and 10M+ verified B2B leads. {usd(offer.foundingMonthly)}/month for the first 100 members.
-                </p>
-                <a
-                  href={COMMUNITY_URL}
-                  className="btn btn-lg mt-4 w-full !h-14 !border-ink !bg-ink !text-16 !font-semibold !text-white transition-transform hover:-translate-y-px hover:!bg-[#1c1d1f]"
-                  onClick={() => (window as unknown as { datafast?: (g: string) => void }).datafast?.('book_join_click')}
-                >
-                  <span className="btn-label inline-flex items-center gap-2 whitespace-nowrap">Join the community <ArrowRight size={18} aria-hidden /></span>
-                </a>
-              </div>
-            </div>
+            <p className="text-16 font-semibold text-ink" role="status">Sent! Taking you there…</p>
           ) : (
             <form onSubmit={submit} noValidate>
               <label htmlFor={id} className="mb-2 block text-14 font-medium text-ink">Where should I send it?</label>
