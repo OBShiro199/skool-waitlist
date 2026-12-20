@@ -88,15 +88,24 @@ Join the private community: ${JOIN_URL}
 
 **Why copy?**
 
-A competitor with paying customers has already proved the market for you. So you don't copy their product. You copy the market, then change one thing: the industry, the audience or the price.
+A competitor with paying customers has already proved the market for you, on their own Stripe account. So you don't copy their product. You copy the market, then change one thing: the industry, the audience or the price.
 
 No competitors usually means no buyers.
+
+**Where to look for proof**
+
+- Pricing pages with a $29+/month business plan
+- Google "software for [industry]" and see who's running ads
+- Meta Ad Library: the same ad live for months means it's making money
+- G2 and Capterra reviews that mention a price
+
+One warning: check recent revenue, not all-time. A clone can show $28K all-time and $9 last month. That market paid once, then moved on.
 
 **Do this tonight**
 
 - Pick 3 industries you know from past jobs
 - Pick 4 jobs they pay for (missed calls, quotes, reviews, invoices)
-- Check each pair for paying proof: a $29+/month pricing page, or ads running for months
+- Check each pair for 2 signs of paying proof
 
 "Missed-call booking for plumbers" beats "AI assistant for small businesses" every time.
 
