@@ -23,7 +23,8 @@ export const offer = {
   annualPrice: 776,
   leadsLabel: '10M+',
   leadExportsPerMonth: 5000,
-  callTime: '5pm UK',
+  callTime: '3pm UK',
+  callDays: 'Monday, Wednesday and Friday',
   callLength: '1 hour',
   products: 5,
   clients: 500,
@@ -37,7 +38,7 @@ export const foundingBothLabel = `${usd(offer.foundingMonthly)}/month or ${usd(o
 
 export const included = [
   { title: 'Watch me build a SaaS to $10K/month', detail: 'every cold email, call, sales call, ad and churn save, as it happens' },
-  { title: 'Daily live calls with me', detail: `Monday to Friday, ${offer.callTime}, ${offer.callLength}, recorded` },
+  { title: 'Live calls with me, 3 times a week', detail: `${offer.callDays}, ${offer.callTime}, ${offer.callLength}, recorded` },
   { title: 'Unlimited Q&A', detail: 'every post answered within 24 hours, 7 days a week' },
   { title: 'Private DM support with me', detail: 'your first 30 days' },
   { title: '40-lesson course', detail: 'from idea to first customers to exit' },

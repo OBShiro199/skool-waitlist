@@ -15,7 +15,7 @@ function CardHead({ n, icon: Icon, title }: { n: string; icon: typeof Video; tit
   )
 }
 
-const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const days = ['Mon', 'Wed', 'Fri']
 
 const leads = [
   ['a.bello@p•••••.io', 'Founder', 'Valid'],
@@ -50,12 +50,12 @@ export function Inside() {
         </article>
         {/* 02 */}
         <article className="flex flex-col gap-3 border-hairline p-5 max-md:border-b md:p-8">
-          <CardHead n="02" icon={Video} title="Daily live calls" />
+          <CardHead n="02" icon={Video} title="Live calls, 3 times a week" />
           <p className="max-w-[52ch] text-14">
-            Monday to Friday at {offer.callTime}, an hour live with me. Bring your product, your numbers and your questions. Every call is
+            Every {offer.callDays} at {offer.callTime}, an hour live with me. Bring your product, your numbers and your questions. Every call is
             recorded.
           </p>
-          <div className="mt-auto grid grid-cols-5 gap-2 pt-4">
+          <div className="mt-auto grid grid-cols-3 gap-2 pt-4">
             {days.map((d, i) => (
               <div
                 key={d}
@@ -67,7 +67,7 @@ export function Inside() {
                   {i === 0 && <span className="live-dot" aria-hidden />}
                   {d}
                 </span>
-                <span className="text-12 text-faint">5pm · 1h</span>
+                <span className="text-12 text-faint">3pm · 1h</span>
               </div>
             ))}
           </div>

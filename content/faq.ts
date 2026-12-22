@@ -4,7 +4,7 @@ export const faq = [
   {
     id: 'what',
     q: 'What do I get when I join?',
-    a: 'Everything at once: the live $10K build, daily calls Monday to Friday, unlimited Q&A, private DMs for your first 30 days, the 40-lesson course, 10M+ verified leads, 20 clone-ready apps, 7 tool guides and the founding bonuses.',
+    a: 'Everything at once: the live $10K build, live calls every Monday, Wednesday and Friday, unlimited Q&A, private DMs for your first 30 days, the 40-lesson course, 10M+ verified leads, 20 clone-ready apps, 7 tool guides and the founding bonuses.',
   },
   {
     id: 'when',
@@ -23,8 +23,8 @@ export const faq = [
   },
   {
     id: 'calls',
-    q: 'How do the daily calls work?',
-    a: `A live group call Monday to Friday at ${offer.callTime}, for an hour. Bring your product and your questions. Every call is recorded for anyone who can't make it.`,
+    q: 'How do the live calls work?',
+    a: `A live group call every ${offer.callDays} at ${offer.callTime}, for an hour. Bring your product and your questions. Every call is recorded for anyone who can't make it.`,
   },
   {
     id: 'qa',

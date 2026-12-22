@@ -106,7 +106,7 @@ export function Curriculum() {
         </ul>
       </div>
       <p className="mt-6 text-13 text-faint">
-        Plus: the live $10K build, daily calls Monday to Friday, unlimited Q&amp;A, 10M+ leads and 20 clone-ready apps.
+        Plus: the live $10K build, live calls Monday, Wednesday and Friday, unlimited Q&amp;A, 10M+ leads and 20 clone-ready apps.
       </p>
     </section>
   )

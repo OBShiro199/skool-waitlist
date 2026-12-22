@@ -21,7 +21,7 @@ const bullets = [
   'Get your first 10 paying customers or your money back',
   `${offer.leadsLabel} verified B2B leads`,
   '40-lesson course, from idea to first customers to exit',
-  `Daily live calls with me, Monday to Friday at ${offer.callTime}`,
+  `Live calls with me every ${offer.callDays} at ${offer.callTime}`,
   'Watch me build my next SaaS to $10K/month, live',
 ]
 

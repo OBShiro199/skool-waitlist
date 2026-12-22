@@ -59,10 +59,10 @@ export function Hero() {
         <h1 className="mt-7 text-32 md:text-48">Build a profitable <span className="whitespace-nowrap">$10K p/m SaaS</span> with AI. Watch me do it live.</h1>
         <p className="mt-5 max-w-[60ch] text-16 text-body">
           Get your first 10 paying customers or your money back. You get {offer.leadsLabel} verified B2B leads, a 40-lesson course
-          from idea to exit, daily live calls, and a front-row seat while I build my next SaaS to $10K/month.
+          from idea to exit, live calls 3 times a week, and a front-row seat while I build my next SaaS to $10K/month.
         </p>
         <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-14 text-ink">
-          {['First 10 customers or a full refund', `${offer.leadsLabel} verified leads`, '40 lessons + daily calls'].map((t) => (
+          {['First 10 customers or a full refund', `${offer.leadsLabel} verified leads`, '40 lessons + live calls'].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <Check size={16} strokeWidth={2} className="text-success" aria-hidden />
               {t}
