@@ -11,7 +11,7 @@ const LOCKED = [
   { name: 'Find Leads', what: 'Millions of verified B2B leads across the UK, EU and US. 5,000 exports a month.' },
   { name: 'Designs', what: '75 design systems measured from the best-looking sites, ready for Claude Code.' },
   { name: 'Dashboard', what: 'Your builds, streak and XP, saved to your account.' },
-  { name: 'Community', what: 'Daily calls, Q&A and the live $10K build.' },
+  { name: 'Community', what: 'Live calls 3 times a week, Q&A and the live $10K build.' },
 ]
 
 function Lock() {
